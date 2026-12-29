@@ -1,5 +1,7 @@
 cff-version: 1.2.0
 type: software
+license: MIT
+repository-code: "https://github.com/lucas25-cmyk/supercity-research"
 message: "Please cite this version when using the Supercity endpoint search software or proof certificates."
 title: "Supercity research software for wiring and diagnostic information in adaptive endpoint search"
 version: "63"
@@ -13,7 +15,9 @@ abstract: >-
   Lean proofs and reproducibility tests for locating the extreme active sites
   in an ordered array. The 112-site example uses four diagnostic messages and
   at most fourteen binary readings under up to six failures of the initial
-  connections.
+  connections. The software is licensed under MIT. The original manuscript,
+  standalone documentation and original data are under CC BY 4.0. See
+  RIGHTS.md for exclusions and external data sources.
 keywords:
   - adaptive search
   - decision trees

@@ -39,4 +39,8 @@ The minimum follows from one working protocol and a lower bound for every three-
 
 ## Manuscript and citation
 
-The [LaTeX source](paper/Endpoint.tex) is self-contained. Run `pdflatex Endpoint.tex` three times in `paper/` with a TeX installation that includes TikZ and the listed packages. [CITATION.cff](CITATION.cff) identifies the accompanying research software. This draft has no assigned DOI or journal publication status.
+The [LaTeX source](paper/Endpoint.tex) is self-contained. Run `pdflatex Endpoint.tex` three times in `paper/` with a TeX installation that includes TikZ and the listed packages. [CITATION.cff](CITATION.cff) identifies the accompanying research software. The manuscript is a research draft and has not been peer reviewed.
+
+## Reuse
+
+The original code and Lean proofs use the [MIT license](LICENSE). The manuscript, standalone documentation and original research data use [CC BY 4.0](LICENSES/CC-BY-4.0.txt). See [Rights and sources](RIGHTS.md) for the scope of each license and the provenance of the USDA observations.
