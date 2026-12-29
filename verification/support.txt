@@ -1,0 +1,8 @@
+Right support below 10 impossible
+Budget 10 minimum in 81..105 10
+Budget 11 minimum in 81..105 9
+Budget 12 minimum in 81..105 6
+Disjoint triple excluded 10 10 10 requires 30 of 25 sites
+Disjoint triple excluded 10 10 11 requires 29 of 25 sites
+Disjoint triple excluded 10 10 12 requires 26 of 25 sites
+Disjoint triple excluded 10 11 11 requires 28 of 25 sites

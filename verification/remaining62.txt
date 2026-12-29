@@ -1,0 +1,7 @@
+Union size, window sites, retained complements, released to size 22
+21 14 13956 3844
+21 15 126506 798
+22 14 348 0
+22 15 114 0
+Total retained 140924
+SHA256 data rows excluding header 748515a9da49cac45bfe22f5e733d8f913f430a97ba2d9013ec5997f0a5fea4d

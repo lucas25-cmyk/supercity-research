@@ -1,0 +1,8 @@
+ten-site sets 9579 disjoint ordered pairs 27648
+intersection 1 after first price 99038
+intersection 2 after first price 90162
+intersection 3 after first price 17598
+intersection 4 after first price 0
+intersection 5 after first price 0
+second supports 28603
+PASS no mixed configuration with A and B of size ten

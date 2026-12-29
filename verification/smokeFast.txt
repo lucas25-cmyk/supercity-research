@@ -1,0 +1,2 @@
+PASS one-site optimum and infeasibility at 1102331 instructions, timeout at 1102330.
+PASS both layer programs at 99875 instructions.

@@ -1,0 +1,2887 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.97in,headheight=14pt,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}\usepackage{capt-of}
+\usepackage{mathptmx,amsmath,amssymb,amsthm,booktabs,microtype,xcolor,fancyhdr}
+\usepackage{tikz}\usepackage{hyperref}
+\definecolor{link}{HTML}{185461}
+\hypersetup{colorlinks=true,urlcolor=link,linkcolor=link,citecolor=link,pdftitle={Wiring and diagnostic information in adaptive endpoint search},pdfauthor={Lucas Popa}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Adaptive endpoint search}
+\fancyhead[R]{\small Lucas Popa}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{proposition}{Proposition}
+\newtheorem*{windowbound}{Window bound}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\FP}{\mathsf{FP}}
+\newcommand{\CP}{\#\mathsf P}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\ord}{\operatorname{rank}}
+\newcommand{\coef}[1]{[\,#1\,]}
+\begin{document}
+\title{\bfseries Wiring and diagnostic information\\in adaptive endpoint search}
+\author{Lucas Popa\\[3pt]\small\href{https://orcid.org/0009-0000-4984-2231}{ORCID 0009-0000-4984-2231}}
+\date{}
+\maketitle
+\begin{abstract}
+How much information about a faulty sensor bank can two extra
+readings replace? We study exact recovery of the extreme active
+positions or emptiness. An initial OR reads a chosen inventory
+of contacts. All later queries are prefix or suffix ORs. A diagnostic
+unit knows which initial contacts have failed. For $112r$ sites,
+$r=2^t$, and at most $6r$ failures, the optimal response deadline
+of $13+2t$ readings requires linearly many diagnostic bits, even
+if the first pool can be reconfigured after failure. Two additional
+readings eliminate communication. For a 41-contact design at
+112 sites the exact costs at thirteen, fourteen and fifteen readings
+are 23, 2 and 0 bits. At the intermediate deadline a four-symbol
+code uses overlapping graphs of pairs that cannot fail together.
+The construction and matching lower bound are verified in Lean.
+They apply to all 512 choices of the left contacts with the right
+bank intact. Restricting each report to a group with zero or at
+most one failure requires five symbols. We also give a polynomial
+algorithm for minimum-cost initial wiring with a Lean verification
+of optimality and word-machine runtime.
+\end{abstract}
+
+\section{An initial test chosen at design time}
+Let $S$ be an unknown subset of $[a]=\{1,\ldots,a\}$ with $a\ge1$.
+The output is $\varnothing$ or the pair $(\min S,\max S)$. The set may
+have arbitrary gaps. A controller can ask whether $S$ meets a nonempty
+prefix or suffix. These are \emph{one-ended} tests. Write $D_1(a)$ for
+the minimum worst-case number of such tests and put $D_1(0)=0$.
+We use deterministic strategies and exact one-ended tests on one fixed
+snapshot. Computation and addressing are free in the query model.
+
+Suppose, for example, that an alarm bank has two scan directions.
+A designer can add a single OR gate wired to a fixed set $P$ of positions.
+The new gate is read once, first. Each remaining response costs one
+round, as before. The price of the gate is $\sum_{p\in P}w_p$, where
+$w_p$ are nonnegative integer costs supplied explicitly. Only the initial
+connections are priced. Subsequent scans use the existing interface.
+Our design problem is to meet a deadline with minimum gate cost.
+The constant negative test $P=\varnothing$ is permitted and counts
+as one response. The model makes no claim about physical propagation
+delay or noise.
+
+We also consider a specified set $F$ of outputs for which a spurious
+positive first reading is possible. An actual positive cannot be lost.
+All later answers are accurate. The set $F$ is supplied independently
+of the design as a list or a Boolean matrix. The default is
+$F=\varnothing$. The requirement is worst-case recovery.
+
+\paragraph{From design to communication.}
+The engineering distinction is between knowing a failed connection
+locally and informing the reader. Suppose the unit driving the gate
+can identify unavailable contacts. How many bits must it send to a
+separate controller? Sections 2 and 3 address design when contacts
+are known. Sections 4 through 9 establish depth bounds, calibration
+and the inventories used below. Section~\ref{advice} proves a linear
+communication lower bound even when the local unit can freely change
+the gate. Its key step is to find many sites which must remain
+unselected under \emph{every} failure pattern sending the same word.
+For the finite question the decisive case is one extra reading.
+For a direct route to the two-bit result, read the model at the start
+of Section~\ref{advice}, the one-ended obstruction in
+Theorem~\ref{depth}, the intermediate lower bound in
+Theorem~\ref{communication}, and the four-word construction in
+Theorem~\ref{bits}. This route is independent of the searches
+that exclude smaller inventories.
+
+\paragraph{Relation to prior work.}
+Each reading in the noiseless model is the Boolean OR of group testing \cite{gt}. Searching
+for two positives \cite{chl}, testing intervals \cite{cdv,cdtw}, recovering
+consecutive positives \cite{juan,lan,bui}, and imposing geometric restrictions
+on test sets \cite{geo} are related problems. A one-ended test, or the
+union of two ends, gives the same answer on a nonempty support and its
+interval hull. The initial test here can violate this invariance.
+An adaptive procedure for locating the first defective by binary
+splitting appears in Baldassini et al.~\cite[Lemma 2.1]{bal}.
+Here the second extreme, the empty state and the response to
+a partially connected first gate are all part of the specification.
+A message can direct later observations in the source model of
+Ahmadi and Simeone~\cite[Proposition 1]{ahm}, which uses expected
+cost and distortion. Zhang and Guang~\cite[Theorem 5]{zhaISIT} study
+zero-error block function compression with asymmetric observations.
+Our subsequent observations are exact ordered queries, with a
+worst-case budget for each message.
+The endpoints themselves are established hardware targets. For example,
+the abstracts of two detector patents \cite{bit1,bit2} describe locating
+the low and high set bits. Our question concerns the weighted design of
+a query protocol. We make no claim of priority for endpoint detection.
+The blocking problem in Theorem~\ref{cheapbank} is a unit-capacity
+set multicover problem. Each contact may fail only once. For comparison,
+the $f$-fold transversals in Nasz\'odi and Polyanskii~\cite{multi}
+permit repeated selection of a vertex.
+Cascaded group testing \cite{cascade} supplies the first positive item
+in a chosen order or a null answer. Two opposite orders then expose
+the endpoints immediately. Here each response is one bit.
+Damaschke \cite[Theorem 5.1]{robot} studies localization by two
+moving robots with interval sensing, charging expected search time.
+Nonuniform search problems charge individual comparisons \cite{laber}
+or edge queries \cite{cicedge}. Here installation incurs the weight
+of every selected contact once, independently of the realized path.
+The depth constraint applies to both continuations.
+
+There is an exact classical interpretation of the nonempty one-ended
+subproblem. Insert two distinct keys in known order into a sorted list of
+$a-1$ keys. Number the gaps from $1$ to $a$. The two insertion gaps form
+precisely a pair $i\le j$ in $[a]$. Comparison with an old key tests a
+cutoff on one gap index, with a possible exchange of outcomes. Conversely
+each such cutoff is a prefix test on $i$ or a suffix test on $j$.
+The comparison problem is classical optimal merging
+\cite{hl,lisun}. We give self-contained bounds to handle the empty
+state and the altered first test. We claim no new solution of the
+classical merging problem.
+
+Kobourov et al.\ \cite[Theorem 3.1]{box} give a rectangle dynamic
+program for minimum-size classification trees on fixed examples. See also the journal version \cite{journal}.
+Our cost problem has a different input. Choosing the first set changes
+the possible examples in \emph{both} subtrees. The central step below
+is to optimize the choice itself while storing only two scalar
+bounds and a contact count per rectangle. More general formulations of optimal
+decision trees include a depth-constrained generator on a data set
+\cite[Eq.~(25)]{he}. We use the geometry of the unknown pool to
+summarize the change in the required outputs, a step that a fixed-data
+recurrence alone does not supply. In the error extension the output
+must still be exact. One-sided approximate recovery in nonadaptive
+group testing \cite{mc} instead permits errors in the reconstructed set.
+
+\section{An exact deletion rule}
+For $h\ge0$ put $m_h=\max\{b\ge0:D_1(b)\le h\}$. This is well defined
+since $1+\binom{b+1}{2}\le2^h$ is necessary. The feasible sizes form
+an initial segment. Indeed, embed a smaller bank as an initial segment,
+restrict the larger tests, and contract constant branches.
+
+Write $H(P)$ for the endpoint pairs that can give a positive first
+answer and $N(P)$ for the outputs that can give a negative one. Then
+\[
+\begin{aligned}
+ H(P)&=\{(i,j):1\le i\le j\le a,\ [i,j]\cap P\ne\varnothing\},\\
+ N(P)&=\{\varnothing\}\cup\{(i,j):1\le i\le j\le a,\ i,j\notin P\}.
+\end{aligned}
+\]
+Indeed one may add a contacted interior position to the two extremes
+to witness a hit, or take just the two extremes to witness a miss.
+The images may overlap. With $P=\{2\}$, the supports $\{1,3\}$ and
+$\{1,2,3\}$ have identical endpoints but opposite first answers.
+Every later test depends only on the output, so separating the two
+images independently is necessary and sufficient.
+
+If a false first hit is allowed on $F$, the two images become
+$H(P)\cup F$ and $N(P)$. The following result holds for every fixed $F$.
+\begin{theorem}\label{thin}
+Suppose $P$ permits recovery within $h$ further one-ended responses.
+Let $k=\max(0,a-m_h)$. A subset $Q\subseteq P$ permits recovery within
+the same deadline if and only if $|Q|\ge k$. No first set anywhere in
+the bank with fewer than $k$ contacts meets this deadline. Consequently
+every successful set contains a globally minimum-cardinality successful
+set, and an optimum for nonnegative contact costs exists at cardinality
+$k$ whenever the problem is feasible.
+\end{theorem}
+\begin{proof}
+On a miss, delete the contacted positions and renumber the remainder
+in increasing order. The possible pairs, including equal pairs, and
+the empty output give the entire problem on $a-|Q|$ positions.
+A prefix or suffix restricts to the corresponding kind of test or a
+constant. Conversely every nonempty prefix or suffix of the remaining
+positions is realized by a cut in the original order. Thus the exact miss
+cost is $D_1(a-|Q|)$. This proves the necessary inequality for any
+first set. On a hit, $H(Q)\cup F\subseteq H(P)\cup F$, so the old hit tree remains
+valid. If $|Q|\ge k$ a suitable miss tree exists by the capacity
+condition. Keeping the $k$ cheapest contacts never raises cost.
+\end{proof}
+
+The theorem permits redesign of the continuation after deleting contacts.
+It says nothing about an undetected outage during a search. It also does
+not imply that every $k$-set in the whole bank works. The positive
+branch imposes a geometric constraint.
+
+\section{A dynamic program on diagonal contacts}
+
+\begin{theorem}\label{joint}
+Given a list of $a$ nonnegative binary contact costs, a positive binary
+deadline $D$, and an optional set $F$ of outputs on which a false first
+hit is allowed, one can compute an optimal first set and both response
+trees, or report infeasibility, in $O(a^{10}\log(a+1))$ steps in the
+word model below and in polynomial bit time.
+\end{theorem}
+
+\begin{proof}
+Set $h=D-1$ and $L=\lfloor\log_2 a\rfloor+1$. We may replace $h$ by
+$\min(h,2L)$ since two binary searches on $a+1\le 2^L$ values suffice
+for any fixed first set. Use coordinates
+\[
+ x=\min S-1,\quad y=a-\max S,\qquad
+ T_a=\{(x,y)\in\mathbb Z_{\ge0}^2:x+y<a\}.
+\]
+The empty output is $(a,a)$. A prefix or suffix of length $k$ tests
+$x<k$ or $y<k$, respectively. Henceforth write $H(P),N(P),F$ also
+for the corresponding point sets. Each site $p$ has a diagonal point
+$z_p=(p-1,a-p)$, the output of the singleton $\{p\}$. Put
+$B_p=[0,p-1]\times[0,a-p]$ on the integer grid. Then
+\[
+                        H(P)=\bigcup_{p\in P}B_p .
+\]
+The identity is important because choosing a site changes many required
+points, yet the site itself belongs to exactly one child at every split.
+
+\paragraph{Two roles for a boundary.}
+Consider a half-open grid rectangle $R$ and a fixed background $G$
+of outputs. Only sites with $z_p\in R$ can be chosen locally.
+Write $X_p=p$ and $Y_p=a+1-p$, so that
+$B_p=\{x<X_p,\ y<Y_p\}$. Use two parameters $A,B$, each
+consisting of a bit and an integer between 0 and $a+1$.
+The following table defines the four numbers they encode.
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\captionof{table}{State variables at a rectangle boundary.}\vspace{3pt}\par\(\displaystyle
+\begin{array}{c|cc@{\quad}c|cc}
+ A&u&c_Y&B&v&c_X\\\hline
+ \text{strip}(i)&i&a+1&\text{strip}(j)&j&a+1\\
+ \text{cap}(i)&0&i&\text{cap}(j)&0&j
+\end{array}
+\)\end{minipage}\par\smallskip\noindent
+Either role can be chosen independently in each column group.
+The state $(R,A,B,q)$ at remaining depth $l$ seeks $q$ local
+contacts $P$, subject to $X_p\le c_X$ and $Y_p\le c_Y$ for
+every $p\in P$. It stores the minimum price and a witness tree
+separating the point set
+\[
+        R\cap \big(G\cup\{x<u\}\cup\{y<v\}\cup H(P)\big).
+\]
+An impossible entry is absent. An empty point set is allowed.
+
+\paragraph{Base layer.}
+A selected contact requires its own distinct diagonal point, so
+depth zero allows at most one. If $z_p$ belongs to $R$, the
+lower-left corner of $R$ belongs to $B_p$ as well. For a singleton
+choice to succeed the two points must coincide. Thus it suffices
+to try the empty set and the site whose first coordinate equals
+the left edge, checking membership and both caps. Try each possible
+leaf label and scan the grid to ensure every required point equals
+that label. This also handles a background point away from the corner.
+
+\paragraph{Transfer across a vertical cut.}
+Partition $R$ at $x<k$ into $R_-$ and $R_+$ and partition the
+contacts by membership of $z_p$ in those rectangles. A low contact
+has $X_p\le k$ and contributes nothing to $R_+$. On $R_-$, every
+high contact satisfies $x<X_p$, so the high contacts together
+contribute the strip $y<r$ where
+\[
+               r=\max\big(\{Y_p:p\in P_+\}\cup\{0\}\big).
+\]
+Try child counts $q_-,q_+$ with sum $q$, and a guessed upper
+bound $t$ on $r$. The child parameters are as follows.
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\captionof{table}{Child states after a vertical split.}\vspace{3pt}\par\(\displaystyle
+\begin{array}{l|cc}
+ & R_- & R_+\\\hline
+ k\le u\ \text{or}\ c_X< k & (A,B)&(A,B)\\
+ \text{otherwise}&(A,\operatorname{strip}(\max(v,t)))&
+          (\operatorname{cap}(\min(c_Y,t)),B)
+\end{array}
+\)\end{minipage}\par\smallskip\noindent
+In the first row both children inherit the parameters and $t$ is
+ignored. If $k\le u$, the entire low rectangle is already required.
+If $c_X<k$, no high contact is permitted. In either case the low
+child needs no additional information.
+
+In the second row the low child may forget the old cap $c_X$
+since $X_p\le k\le c_X$ there. The high child may forget the strip
+$x<u$ since $u<k\le x$ there. These two freed parameters can
+therefore serve new roles. The high cap enforces $r\le t$.
+The enlarged low strip covers all points contributed by the
+high child. Equality $t=r$ gives the exact required sets in both
+children. For a horizontal cut interchange $x,y$, $X,Y$, and $A,B$.
+In particular the horizontal rule uses the same comparison directions.
+
+\paragraph{Why minimizing the children independently works.}
+Whenever both entries exist, join their two trees, add costs and
+retain the cheapest candidate at the sum of the counts. The two
+local masks are disjoint and satisfy the parent caps by construction.
+The low tree may distinguish extra points and still gives valid
+answers on all required points. Conversely take an arbitrary
+feasible parent witness and its first cut, padding a leaf with a
+constant cut if needed. Use its actual child counts and $t=r$.
+The old children are feasible for these states. Replacing both with
+minimizers preserves validity, since the new high child cannot
+exceed the bound $t$ used to design the low tree. This proves the
+recurrence by induction, even for states unreachable from the root.
+Constant cuts are contracted when taking measurements.
+
+\paragraph{Both answers.}
+For the hit table use $G=F$ and two zero strips on the whole grid.
+For each possible count use the best root entry, if present.
+By Theorem~\ref{thin}, miss feasibility depends only on that count.
+A cheaper hit witness of the same count can therefore replace any
+other without losing feasibility. To build its miss tree in physical
+coordinates, run a second table with $G=N(P)$, both parameters
+equal to $\operatorname{cap}(0)$ and count zero. These caps
+prohibit every local contact and always trigger the inheritance
+row, so the second table needs no other parameters or counts.
+Choose the cheapest successful pair. Failure of every pair proves
+infeasibility.
+
+\paragraph{Uniform machine and exact time.}
+Set $b=a+2$ and $d=\min(h,2L)$. The direct-address machine has
+a program counter, a pending instruction, current and next tables,
+a saved hit table, a focused root record, an incumbent solution,
+two temporary records and a Boolean flag. It receives indexed costs,
+the deadline and the Boolean matrix of $F$. Each record holds a
+presence bit, a contact word, a tree reference and a score. Each
+instruction uses a fixed number of word operations, including
+arithmetic, quotient and remainder, bit length, shifts, Boolean
+operations, bit tests, comparisons and indexed loads or stores.
+A tree constructor allocates one node with references. Each step
+either decodes one instruction or executes it.
+
+A mixed-radix address combines four cutoffs, two bit--digit pairs
+and a count. The table length is $M=4b^7$. Every layer starts with
+$M$ zero writes, even in the smaller miss build. Let $S$ count
+rectangle and parameter combinations. For each, the base tries two
+contact codes and $b^2$ labels, including unused codes. A trial
+checks $(a+1)^2$ points and uses three instructions to make the leaf,
+compare and commit. Every higher layer scans $J$ combinations of
+scope, cut and transfer data. Each costs two reads, a combine,
+a compare and a commit. Exchanging tables takes one instruction.
+Consequently the number of instructions in a build is
+\[
+ W(S,J)=M+2Sb^2((a+1)^2+3)+1+d(M+5J+1).
+\]
+For a hit build $S=4b^6$. There are $2b$ cuts, $b$ transfer guesses
+and $b^2$ pairs of child counts. The sum determines the parent count.
+Overflowing sums can be clipped since two valid disjoint children
+cannot overflow. Thus $J=8b^{10}$. For a miss build $S=b^4$ and
+$J=2b^5$. Preserve the hit table once. For each of $b$ counts,
+focus on the corresponding record, run the miss build, and compare
+against the incumbent. An absent record cannot win. The step count is
+\[
+  2T=2\big[W(4b^6,8b^{10})+1+b(2+W(b^4,2b^5))\big]
+       \le 160 b^{10}(2L+1).
+\]
+The decoder computes an instruction directly at any program counter.
+Concatenation needs a comparison and subtraction. For equal-sized
+blocks of length $j$, quotient selects the block and remainder gives
+the offset. A range of length $l$ can be reversed by sending $i$ to
+$l-1-i$. Nesting depth is fixed, including the repeated layer block.
+No instruction list is required. Induction on the decoder construction
+identifies every instruction with its counterpart in the expanded
+schedule. A second induction on the remaining schedule gives timeout
+below $2T$ and the specified answer at every budget at least $2T$.
+
+For comparison, recording both actual contact maxima and the count in
+addition to two exterior thresholds gives $b^9$ slots. Pairing two
+child triples at each cut in that version gives $2b^{13}$ hit trials
+per higher layer. Both implementations are included in the supplement.
+The improvement comes from bounding a maximum in just the child that
+can affect its sibling.
+
+\paragraph{Bit complexity.}
+A mask uses $a$ bits. Disjointness bounds a finite score by
+$\sum_p w_p<2^{q+L}$ when $w_p<2^q$. A constant number of cells
+per step suffices for all allocations, even without recycling. Indices
+and references need $O(\log(a+2))$ bits, apart from the raw deadline.
+Words of $O(a+q+\log(D+1))$ bits suffice. Arithmetic on these words
+takes polynomial bit time. Even simulating reads by sequential scans
+of the polynomially many allocated records preserves polynomial time
+in the explicit input length. The two output trees can be expanded
+in polynomial time since $2^{2L}\le 4(a+1)^2$.
+\end{proof}
+
+
+\section{An exact separation for end tests}
+We first return to $F=\varnothing$ for explicit designs and lower bounds. A \emph{two-ended}
+test asks about the union of a prefix and a suffix. Write $D_2(a)$
+for the optimal depth if one-ended and two-ended tests are both
+available throughout. Unlike an arbitrary initial OR, all these tests
+are determined by the extremes.
+
+\begin{theorem}\label{depth}
+For every integer $t\ge0$, set $r=2^t$ and $a=14r$. Then
+\[
+                     D_1(a)=2t+8,\qquad D_2(a)=2t+7 .
+\]
+The second depth is attained by asking about the first $r$ or last
+$4r$ positions as a single first test, followed exclusively by one-ended
+tests. It remains optimal among arbitrary Boolean decision trees.
+\end{theorem}
+
+
+\begin{proof}
+For nonempty $S$ encode its extremes by $x=\min S-1$ and $y=a-\max S$.
+The possible points form the integer triangle
+$T_a=\{(x,y)\in\mathbb Z_{\ge0}^2:x+y<a\}$. Every point is realized
+by its two endpoints. Add $(a,a)$ for emptiness. A prefix of length $p$
+and a suffix of length $q$ have union hit precisely when
+\[
+                        x<p\quad\text{or}\quad y<q .
+\]
+Use $0<p+q\le a$ with $p,q\ge0$. The one-ended tests have $pq=0$. The single
+comparisons already distinguish the displayed points. The number of points is
+$98r^2+7r+1$, strictly above $64r^2$ and at most $128r^2$.
+
+\emph{One end.} Two binary searches on $a+1\le16r$ values each suffice.
+For a matching lower bound consider any tree of individual comparisons,
+even allowing arbitrary integer thresholds. Write $b_0=0$ and
+$b_i=2^{i-1}$ for $i\ge1$. Let $K_{ij}$ consist of the integer rectangle
+$[0,b_i]\times[0,b_j]$, deleting its upper right corner if $ij>0$.
+Any region containing a translate of $K_{ij}$ needs at least $i+j$ tests.
+
+Indeed, induct on the available depth. The only singleton shape has
+$i=j=0$. At a vertical cut with $i>0$ one side retains a translate of
+$K_{i-1,j}$. In coordinates relative to the rectangle, a threshold above
+$b_{i-1}$ leaves the first $b_{i-1}+1$ columns together. Otherwise take the
+columns starting at $b_{i-1}$ through $2b_{i-1}\le b_i$. A deleted
+corner there is also absent from the required shape. For $i=1$ just keep
+the full first column. If $i=0$ one side retains the entire shape.
+Horizontal cuts are symmetric. Applying the induction hypothesis proves
+the claim.
+
+Now $T_{8r}$ contains $K_{t+3,t+3}$, so it needs at least $2t+6$
+tests. On $T_{10r}$ consider a first query $x<p$. If $p\le2r$, the
+negative side contains $(2r,0)+T_{8r}$. Otherwise the positive side
+contains $K_{t+2,t+4}$. Either way the total depth is at least $2t+7$.
+On $T_{14r}$ split at the analogous threshold $4r$. For $p\le4r$
+keep $(4r,0)+T_{10r}$, and for $p>4r$ keep $K_{t+3,t+4}$.
+A first query on $y$ gives the same bounds by symmetry. This proves
+the claimed lower bound even without the empty point.
+
+\emph{Both ends in just the first question.}
+Start with $r=1$. Ask $x<1$ or $y<4$ as a single question. This is
+a hit test on positions $1,11,12,13,14$. Only one-coordinate comparisons
+will be used from now on. We give the two depth-six subtrees explicitly.
+In describing them a box of widths $u,v$ means that the coordinates
+belong to consecutive sets with at most $u,v$ integers, respectively.
+Such a box costs at most $\lceil\log_2 u\rceil+\lceil\log_2 v\rceil$
+further comparisons by independent bisection. All intervals below are
+half open.
+
+\emph{Hit.} Split at $x=5$. Below five, split at $x=1$.
+The two pieces fit in boxes of widths $1,14$ and $4,4$.
+Each needs at most four comparisons. For $x\ge5$ we know $y<4$.
+Split successively at $x=9,11,12$, continuing on the upper side.
+The intervals $[5,9)$, $[9,11)$, $[11,12)$ and $[12,14)$
+have respective upper bounds $4,4,3,2$ on the number of possible
+$y$ values. The third and fourth bounds use $x+y<14$.
+Bisection therefore costs at most $4,3,2,2$ more comparisons after
+$2,3,4,4$ comparisons in this subtree.
+
+\emph{Miss.} We have $x\ge1$, $y\ge4$, and emptiness is still
+possible. Split at $y=7$. Below seven, test $y<5$, then if necessary
+$y<6$. For $y=4,5,6$ respectively, there are at most $9,8,7$ possible
+$x$ values and $4,3,3$ comparisons left. For $y\ge7$ split successively
+at $y=9,11,13$, continuing on the upper side. On $[7,9)$, $[9,11)$
+and $[11,13)$ the boxes have widths $(6,2),(4,2),(2,2)$.
+They require at most $4,3,2$ further comparisons. Only the empty
+point remains for $y\ge13$. This proves depth seven.
+
+For arbitrary $r$, multiply every base threshold by $r$.
+The answers are exactly those for
+$(\lfloor x/r\rfloor,\lfloor y/r\rfloor)$ at size $14$. These points
+lie in $T_{14}$ except for emptiness, which maps to $(14,14)$.
+Conversely multiplication by $r$ realizes every base point. After the
+block is identified, each nonempty coordinate has at most $r$ consecutive
+possibilities. At most $t$ ordinary binary cuts per coordinate finish
+the search. Counting leaves gives the matching lower bound.
+\end{proof}
+
+
+\subsection*{Other sizes and fixed tests}
+\begin{corollary}\label{bands}
+For $r=2^t$ as above, $D_2(a)$ is
+$2t+7$ whenever
+\[
+       a\le14r\quad\text{and}\quad 1+\binom{a+1}{2}>64r^2 .
+\]
+The value of $D_1(a)$ is $2t+8$ whenever $14r\le a<16r$.
+\end{corollary}
+\begin{proof}
+For either test family depth is nondecreasing in the alphabet size.
+To run a larger tree on a smaller triangle keep the nonempty points
+unchanged and map the empty point to the larger empty point. For each
+legal test of the larger alphabet retain the same lengths if their sum is
+at most $a$. Otherwise every nonempty point of $T_a$ gives a hit and
+the larger empty point gives a miss. Substitute the full prefix.
+Thus the first interval follows from Theorem~\ref{depth} and leaf
+counting. On the second interval the same theorem gives the lower bound
+and two binary searches give the upper bound.
+\end{proof}
+
+If there are at most two positives, their extremes recover the entire support. On the first range of Corollary~\ref{bands}, the strategy is then optimal even against arbitrary Boolean queries, by the same leaf count.
+
+
+\begin{proposition}
+For $a\ge2$ the minimum number of fixed tests is $2a-2$ for the one-ended family and also for the family of unions of ends. The unique minimum collection of hit sets consists of all
+nonempty proper prefixes and all nonempty proper suffixes.
+\end{proposition}
+\begin{proof}
+The displayed tests recover both extremes, including the cases in which
+there is no hit among the proper prefixes or no hit among the proper
+suffixes. Together they cover every position, so they detect emptiness.
+For each $1\le i<a$ compare the supports $\{i+1,a\}$ and $\{i,a\}$.
+Every test containing $a$ hits both supports. The only remaining
+tests are prefixes, and only the prefix ending at $i$ distinguishes
+them. Reflection forces each proper suffix as well. This lower bound
+already holds on supports of size at most two.
+\end{proof}
+
+This distinction depends on the allowable test family. For arbitrary
+interval tests the fixed endpoint optimum is $a$. Indeed, on supports
+of size at most two, endpoint recovery identifies the entire set.
+The lower bound is therefore the $p=2$ case of Cicalese, Damaschke
+and Vaccaro \cite[Theorem~1]{tech}. Testing all singletons suffices
+even without a size promise.
+
+For example, with 28 positions the fixed scheme uses 54 responses.
+There are 407 outputs, so nine bits are necessary. One-ended search
+needs ten responses. Pooling the first two and last eight positions
+in a single first question reduces the requirement to nine. This is a
+saving in feedback rounds under the stated sensor interface. Physical
+latency and implementation cost are separate design questions.
+
+\section{How many contacts can be removed?}
+The following results concern arbitrary first sets and one-ended
+continuations. All counts refer to the initial OR alone.
+
+\begin{proposition}\label{rigid}
+At 14 positions the only arbitrary initial sets that achieve seven
+responses with one-ended continuations are $\{1,11,12,13,14\}$
+and its reflection.
+\end{proposition}
+\begin{proof}
+The miss branch allows at most nine uncontacted sites, since ten
+contain $T_{10}$, which needs seven cuts. Write $g_i$ for the sizes
+of the uncontacted gaps. Of the 105 nonempty pairs exactly
+$\sum_i\binom{g_i+1}{2}$ fail to meet the initial set in their interval.
+At least 41 must fail to meet it, since only 64 hit leaves are available.
+Eight uncontacted sites give at most 36, and nine in two or more gaps
+give at most $36+1=37$, by concentrating the sites in the largest gap.
+Thus all nine occupy one gap. An initial set at one end alone is ruled
+out by Theorem~\ref{depth}. Up to reflection the only remaining rival to
+the stated set has end lengths two and three.
+
+Its hit region $x<2$ or $y<3$ has 60 points. The next cut must leave
+between 28 and 32 on each side. Cumulative counts starting from $y=0$
+are $14,27,39,\ldots$, while those starting from $x=0$ are
+$14,27,30,33,\ldots$. Hence $x<3$ is forced. The opposite side has
+three rows of lengths $11,10,9$, all starting at $x=3$. Now each side
+must have between 14 and 16 points. No horizontal cut works, and the
+only vertical cut takes five complete columns. The resulting $5$ by
+$3$ rectangle contains a translate of $K_{3,2}$, requiring five further
+cuts with only four available. This excludes the rival.
+\end{proof}
+
+\begin{theorem}\label{wire}
+Let $r=2^t$, $a=28r$, and allow $2t+9$ responses in total.
+Let $E$ comprise the first $2r$ and the last $8r$ positions.
+Every subset of $E$ with at least $9r$ contacts works. Every
+successful first set in the whole bank has more than $8r$ contacts.
+In particular, the exact minimum at $a=28$ is nine.
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{depth} at scale $2r$, $E$ works and the deadline is
+the information bound. By Theorem~\ref{thin} it suffices to show
+\[
+                     19r\le m_{2t+8}<20r .
+\]
+For the upper bound on capacity consider $T_{20r}$. A first cut $x<p$
+with $p\le4r$ leaves a translate of $T_{16r}$ on the negative side.
+This contains $T_{14r}$ and needs $2t+8$ more cuts by the triangle
+argument above, which did not use emptiness. For $p>4r$ the positive
+side contains $K_{t+3,t+5}$, of the same lower bound. The other
+direction is symmetric.
+
+For the lower bound on capacity we give an eight-cut tree for
+$T_{19}\cup\{(19,19)\}$. Use the following ordered list of splits.
+At each split continue with the indicated subproblem. Finish a
+box by bisection of its two coordinates. The first number in each
+pair of widths refers to $x$.
+
+\begin{enumerate}
+\item Split at $x=6$. On the lower side split at $x=2$.
+The part $x<2$ fits in $(2,19)$ with six cuts left. For
+$2\le x<6$ split successively at $y=8,12,14$, continuing on the
+upper side. The first three pieces fit in $(4,8),(4,4),(4,2)$
+with $5,4,3$ cuts left. For $y\ge14$ split at $x=3$.
+The boxes $(1,3),(2,2)$ each need at most two more cuts.
+\item For $x\ge6$ split successively at $x=10,13$.
+The part $[6,10)$ fits in $(4,13)$ with six cuts left.
+In $[10,13)$ split at $x=11$. The resulting boxes $(1,9),(2,8)$
+need at most four more cuts each.
+\item For $x\ge13$ split successively at $x=15,17,19$. The three
+lower pieces fit in $(2,6),(2,4),(2,2)$ with $4,3,2$ cuts left.
+The last upper branch contains only the empty state.
+\end{enumerate}
+Scale as in Theorem~\ref{depth}, multiplying the thresholds by $r$
+and finishing each coordinate with at most $t$ further cuts.
+This proves the two capacity bounds.
+\end{proof}
+
+\begin{corollary}\label{ratio}
+The ratio of optimum first-test cost under an end-union restriction
+to optimum arbitrary first-test cost is unbounded, even at the minimum
+possible number of responses.
+\end{corollary}
+\begin{proof}
+Give position 1 integer cost $M\ge1$ and all others cost one.
+A first test confined to one end cannot meet the deadline of
+Theorem~\ref{wire}, by Theorem~\ref{depth}. An end-union test must
+therefore include position 1. An arbitrary first set can omit the first
+$r$ positions from $E$ and has cost $9r$. The ratio is at least $M/(9r)$.
+\end{proof}
+
+For $a=28$ and $M=1000$, contact position 2 and positions 21 through 28 as in Figure~\ref{hardware}.
+This costs nine and is globally optimal. The initial test skips
+position 1, but later prefix tests can still read it. We are pricing
+a dedicated connection to the first gate. The sensor itself remains
+operational. In this instance the restricted optimum is $1008$. A
+restricted solution needs both endpoints and at least nine contacts.
+Keeping position 1 and the last eight attains that bound.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.46cm,y=.52cm,font=\small]
+\foreach \i in {1,...,28} {
+  \draw[gray] (\i,0) circle (1.55pt);
+}
+\draw[line width=.65pt] (2,1.1)--(28,1.1);
+\foreach \i in {2,21,22,23,24,25,26,27,28} {
+  \draw (\i,0)--(\i,1.1);
+  \fill[link] (\i,0) circle (2.4pt);
+}
+\foreach \i in {1,2,10,20,21,28} {\node[below] at (\i,-.12) {\i};}
+\draw[very thick] (.78,-.21)--(1.22,.21) (.78,.21)--(1.22,-.21);
+\node[above] at (15,1.12) {One response from nine contacts};
+\end{tikzpicture}
+\caption{An optimal first set for the 28-site example. The cross
+marks an expensive dedicated contact that the design avoids.
+All positions remain available to later scans.}
+\label{hardware}
+\end{figure}
+
+
+\subsection*{When a false positive destroys the saving}
+
+For a fixed first set $P$, the designer is given $F$ before choosing
+the two trees. A false first hit may occur only for a true output
+in $F$. Both a truthful answer and any permitted false answer must
+lead to the correct output. Here $F$ counts possible outputs, not
+the number of erroneous comparisons in one run.
+
+\begin{theorem}\label{false}
+At 14 sites with a seven-response deadline, a design exists if and only
+if for one of the two sets $P$ in Proposition~\ref{rigid},
+\[
+                         F\subseteq H(P)\cup\{\varnothing\}.
+\]
+Consequently just one possible additional false hit can make the
+deadline infeasible. Even when feasibility is preserved, the ratio of
+the new minimum cost to the old one can be arbitrarily large.
+\end{theorem}
+\begin{proof}
+A feasible design must work on honest answers, so it suffices by
+reflection to consider the set with one contact at the left and four
+at the right. Its hit set is the 60 points in $T_{14}$ with $x<1$
+or $y<4$. Emptiness can be added to the six-cut hit tree in
+Theorem~\ref{depth}. In its last branch $x\ge12$ there are now the
+points $(12,0),(12,1),(13,0),(14,14)$. Split at $x=13$ and then at
+$y=1$. Other branches are unchanged.
+
+Suppose instead that a single extra nonempty point $z=(x_0,y_0)$
+with $x_0\ge1$, $y_0\ge4$ and $x_0+y_0<14$ can be included. Larger
+augmentations restrict to this one. With 61 points the first cut must
+leave between 29 and 32 points below it. Before adding $z$, cumulative
+column totals start $14,18,22,26,30,34$ and row totals start
+$14,27,39$. Only $x<5$ works.
+If $x_0<5$, the lower side has 31 points. Its next cut must leave
+15 or 16 on each side. The first column has 14 points, the first two
+at least 18. The only possible cut is $y<3$, which leaves a full
+$5$ by $3$ rectangle. Its copy of $K_{3,2}$ precludes finishing
+with four cuts.
+If $x_0\ge5$, the upper side has 31 points. Before adding $z$ its
+row lengths are $9,8,7,6$, and its first five columns have four
+points each. No row split works. Only $x<9$ can work, forcing
+$x_0\ge9$. Thus $z=(9,4)$. The remaining 15 points form a translate
+of $T_5$. Four cuts cannot separate them since the first cut would
+have to leave seven or eight points below it, and either coordinate
+gives cumulative counts starting $5,9$. This proves necessity.
+
+In physical site coordinates, $F=\{(7,7)\}$ rules out both first sets.
+In contrast $F=\{(2,2)\}$ forces the reflected set. Pricing site 2 at
+$M\ge1$ and all others at one changes the optimum from $5$ to $M+4$.
+\end{proof}
+
+
+\section{Verification and scope}
+An independent search used bit sets of endpoint pairs and tested all
+coordinate cuts. To enumerate initial sets of a given size, let $g_i$
+be the lengths of their uncontacted gaps, including the outer gaps.
+Then
+\[
+             |H(P)|=\binom{a+1}{2}-\sum_i\binom{g_i+1}{2}.
+\]
+An interval missing all contacts lies in a unique gap. For a partial
+gap vector the greatest possible remaining sum is attained by putting
+all free length in one gap, by superadditivity. This permits safe pruning
+whenever the hit branch would need more than $2^h$ leaves.
+
+\begin{table}[ht]
+\centering
+\caption{Exhaustive count of first sets at the displayed contact counts.
+The third column includes the first response. The last column requires
+both branches to be solvable.}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+Positions&Contacts&Depth&All sets&After leaf bound&Successful\\
+\midrule
+14&5&7&2,002&6&2\\
+28&9&9&6,906,900&550&24\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The 14-site computation independently reproduced Proposition~\ref{rigid}. The check at 28 tested both branches
+for every survivor. The implementation also matched an independent
+optimizer on 2,400 comparisons at sizes 1 through 10, including prescribed
+cardinalities, infeasible instances and runs without acceleration.
+These counts are computational observations. No hardware timings or
+reliability measurements are inferred.
+
+A separate minimax calculation on the nonempty triangle $T_{20}$
+checks the obstruction to eight contacts. For the 19 nonconstant
+cuts on one coordinate the larger of the two optimal child depths is
+eight for thresholds 1 through 16 and nine for 17 through 19. Symmetry
+handles the other coordinate. Even discarding emptiness, any eight-contact
+layout leaves this problem on a miss. Conversely the layout in
+Figure~\ref{hardware} has 234 possible hit outputs and 191 possible
+miss outputs, with 18 in common. Both child depths are eight.
+Counting leaves alone would admit the first nine positions as an
+alternative. They have only 216 hit outputs, yet require nine more cuts
+on that branch.
+
+\paragraph{Effect of one-sided errors.}
+For 28 positions and nine responses we repeated the calculation with
+each of the 407 possible singleton sets $F$. In 35 cases every
+minimum-size solution requires site 1. For example, when the first gate
+can falsely report a hit for the output $(10,11)$ in physical coordinates,
+six layouts remain. The illustrated optimum rises from 9 to 1008.
+Trimming by Theorem~\ref{thin} excludes any cheaper larger design.
+
+\section{A sharp calibration threshold}\label{cal}
+Suppose a catalogue of layouts must be installed before $F$ is known.
+Calibration reveals $F$ before a snapshot. We may then select a layout
+from the catalogue and compute the two continuation trees. Define the
+installed size to be the number of distinct sites used by at least one
+layout. Switching logic is unpriced. The radius of a single layout is
+the largest $k$ for which it works for every declaration $|F|\le k$.
+The trees may depend on the declaration.
+
+\begin{proposition}[Exhaustive computation]\label{catalog}
+At 28 positions with nine responses, the maximum single-layout radius
+is three, even without a contact limit. For radius four, the minimum
+catalogue cardinality is two and the minimum installed size is ten.
+Both minima are attained together by two nine-contact layouts.
+\end{proposition}
+\begin{proof}
+We describe the complete finite test. Write $C_d(Q)$ for the existence
+of a depth-at-most-$d$ cutoff tree on output set $Q$. At zero depth
+test $|Q|\le1$. Otherwise try the 56 physical prefix and suffix cuts
+and require both children to pass at depth $d-1$. A set exceeding
+$2^d$ points fails. This check suffices for a fixed layout by the
+image characterization. To test many augmentations at once, let $U$
+contain all 407 outputs and define
+\[
+ E_d(Q)=\{z\in U:C_d(Q\cup\{z\})\}.
+\]
+For $d>0$, take the union over cuts $J$ whose two children $Q_-=Q\cap J$
+and $Q_+=Q\setminus J$ both pass at depth $d-1$. Each contributes
+\[
+      \big(J\cap E_{d-1}(Q_-)\big)\ \cup\
+      \big(E_{d-1}(Q_+)\setminus J\big).
+\]
+Indeed the new point enters only its own child. Conversely each successful
+augmented tree supplies such a cut, padding a leaf when necessary.
+An infeasible $Q$ gives the empty set. A feasible $Q$ of size $2^d$
+gives $Q$ itself. Empty $Q$ gives $U$. If $Q$ fits in depth $d-1$,
+then $E_d(Q)=U$ because one more coordinate cut at the reached leaf
+separates any distinct new point from its old label.
+
+Theorem~\ref{thin} reduces the search to the 24 nominal nine-contact
+layouts. For any larger layout choose the \emph{same} nine contacts
+for every declaration. Whenever the larger layout works, this subset
+works too. Eighteen of the 24 already fail for a singleton.
+The other six occur in reflected pairs and have $|H|=216$.
+All six pass every triple among the 191 residual outputs, including
+emptiness. For each $k=1,\ldots,4$ enumerate increasing lists of $k-1$
+residual outputs, append them to $H$, and intersect the complement of
+$E_8$ with the remaining larger outputs. Each bad $k$-set is counted
+exactly once. The resulting numbers of bad quadruples out of
+$\binom{191}{4}=53{,}727{,}345$ per layout are
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\captionof{table}{Failure counts among four-site patterns for each layout.}\vspace{3pt}\par\(\displaystyle
+\begin{array}{cr}
+\toprule
+\text{Contacts, up to reflection}& \text{Bad quadruples per layout}\\
+\midrule
+ A=\{1,\ldots,8,28\}&2{,}850{,}460\\
+ B=\{1,\ldots,7,27,28\}&1\\
+ \{1,\ldots,5,25,\ldots,28\}&3{,}657{,}939\\
+\bottomrule
+\end{array}
+\)\end{minipage}\par\smallskip\noindent
+Declarations meeting $H$ reduce to smaller residual sets. Thus every
+single layout fails for some four outputs. The sole failure of $B$,
+in physical endpoint coordinates, is
+\[
+             F_*=\{(8,8),(8,9),(8,10),(9,9)\}.
+\]
+Use $B$ unless $F=F_*$. In that case replace contact 27 by 8.
+Only $(9,9)$ then lies outside $H(A)$ and this singleton passes.
+The union has size ten. If only nine sites were installed, every
+feasible layout would have to use all nine by Theorem~\ref{wire}.
+That would leave just one layout, which we have ruled out.
+\end{proof}
+
+The code \texttt{catalogue.py} reconstructs the census and calls
+\texttt{extend.cpp} for the extension calculation. A separate rectangle
+minimax implementation checks a failing declaration for each of the
+24 layouts and verifies feasibility after every single deletion from
+that witness. Another implementation checks all $1{,}143{,}135$ residual
+triples for $A$. The result is sensitive to the order of quantifiers.
+If the same trees must work for every unknown singleton declaration,
+the hit tree must distinguish all outputs, which requires ten further
+responses by Theorem~\ref{depth}.
+
+\begin{corollary}\label{lift}
+On $28\cdot 2^t$ positions the same selection rule, applied to blocks,
+guarantees the information bound of $9+2t$ responses for declarations
+projecting to at most four block outputs.
+\end{corollary}
+\begin{proof}
+Partition into 28 consecutive blocks of $2^t$ sites. Wire all sites
+in each selected block. Send an endpoint pair to its two block indices
+and preserve emptiness. Occupied blocks form an arbitrary support and
+the first OR is exactly its block OR, subject to the projected error
+set. Every later block cutoff is a physical cutoff. After recovering
+the block outputs, two binary searches within the indicated blocks
+cost at most $2t$ more responses. There are more than $2^{8+2t}$
+outputs. The construction uses $9\cdot 2^t$ contacts at a time and
+$10\cdot 2^t$ in the union. No scaled optimality of those contact
+counts is inferred.
+\end{proof}
+
+\section{Exact boundary sizes and mandatory contacts}
+Here $F=\varnothing$. Write $E(p,q)$ for the union of the first
+$p$ and last $q$ sites of a bank. Reflection exchanges the two ends.
+
+\begin{theorem}\label{frontier}
+With eleven responses the maximum number of sites is 57. On 57 sites
+the successful layouts are $E(4,16)$ and its single-site deletions,
+together with their reflections. With thirteen responses the maximum
+is 116. On 116 sites the only successful layouts are $E(7,32)$ and
+its reflection.
+\end{theorem}
+
+\begin{proof}
+We give a finite certificate proof. The accompanying file
+\texttt{proofs.json} and the standalone verifier \texttt{check\_proof.py}
+supply the comparisons in the two tables below.
+Put $h=D-1$, $m=m_h$, $k=a-m$ and $\tau(z)=z(z+1)/2$.
+By Theorem~\ref{thin} we may first restrict to $k$ contacts.
+For their gap lengths $g_i$, summing to $m$, the hit leaf bound gives
+\[
+  \sum_{i<j}g_i g_j=\tau(m)-\sum_i\tau(g_i)
+          \le \Delta:=2^h-\tau(a)+\tau(m).
+\]
+In all four cases $4\Delta<m^2$. Thus
+$\sum_i g_i^2\ge m^2-2\Delta>m^2/2$.
+Since $\sum_i g_i^2\le m\max_i g_i$, a unique gap has length
+$m-s>m/2$. Its products alone give $s(m-s)\le\Delta$.
+
+Let $\alpha,\beta$ count all positions before and after this gap,
+respectively. We have $\alpha+\beta=k+s$ and can take
+$\alpha\le\beta$ by reflection. Each existing exterior site immediately
+adjacent to the gap must be selected. Any interval containing such a
+site gives a required hit output. So does any interval containing more
+than $s$ exterior sites, since only $s$ of them are unselected.
+Call the union of these requirements the core. Failure on a core
+rules out every layout with its parameters, without testing the
+possible placements of the $s$ remaining holes.
+
+\begin{center}\begin{minipage}{\linewidth}\centering\small
+\captionof{table}{Cores eliminated by the capacity bound and surviving parameter triples.}\vspace{3pt}\par
+\begin{tabular}{@{}rrrrrrrl@{}}
+\toprule
+$D$&$a$&$m$&$k$&$\Delta$&$\max s$&Cores excluded&Remaining $(s,\alpha,\beta)$\\
+\midrule
+11&57&38&19&112&3&41&$(0,3,16),(0,4,15),(1,4,16)$\\
+11&58&38&20&54&1&22&none\\
+13&116&77&39&313&4&103&$(0,7,32),(0,8,31),(1,8,32)$\\
+13&117&77&40&196&2&64&none\\
+\bottomrule
+\end{tabular}
+\end{minipage}\end{center}
+The table lists all parameters left after the indicated exclusions.
+It does not assume that the remaining cores suffice. The survivors
+are confined to a single envelope of size $k+1$, up to reflection.
+The following checks finish the enumeration. A yes or no refers to
+separation within $h$ further responses.
+\begin{center}\begin{minipage}{\linewidth}\centering\small
+\captionof{table}{Positive and negative checks for the two continuation regions.}\vspace{3pt}\par
+\begin{tabular}{@{}rlll@{}}
+\toprule
+$h$&Miss yes / no (bank sizes)&Envelope&Hit checks\\
+\midrule
+10&38 / 39&$E(4,16)$ on 57&full envelope yes\\
+12&77 / 78&$E(8,32)$ on 116&delete site 8 yes, other 39 deletions no\\
+\bottomrule
+\end{tabular}
+\end{minipage}\end{center}
+The miss checks include emptiness and establish $m$ by restriction.
+At 57 every deletion works by inclusion of hit images and the miss
+bound. Every larger successful set must lie in one of the two
+envelopes. Otherwise at most two of its sites witness failure of
+both containments. Extend these sites to a 19-subset of the set and
+apply Theorem~\ref{thin}, a contradiction. The envelopes share just
+eight sites, giving 40 distinct deletions and two full layouts.
+At 116 a larger layout would give at least 40 distinct successful
+39-subsets, whereas only two exist. In particular the full
+$E(8,32)$ fails. A strategy for a larger bank restricts to any
+initial segment by setting all later sites to zero and dropping
+constant continuation tests. Thus failure at 58 and 117 proves
+maximality. The respective output counts 1654 and 6787 also rule
+out saving one response at the two maxima.
+
+\paragraph{How to verify the tables.}
+Use the grid of Section~3 including $(a,a)$ and embed smaller banks
+as initial segments. A positive certificate gives a coordinate and
+a threshold for each split, terminating at sets of size at most one.
+A negative certificate for budget $d$ may terminate when the set has
+more than $2^d$ points. Otherwise, for each coordinate $z=x,y$ it
+gives a pivot $t\in[1,a+1]$ and two negative certificates at $d-1$
+on the overlapping restrictions
+\[
+                   z<t,\qquad z\ge t-1 .
+\]
+Any proposed cutoff $k'\ge t$ leaves the first restriction on its low
+side. A smaller cutoff leaves the second on its high side. Either
+blocks a solution. Conversely, on failure at positive depth choose
+the least $t$ with a failing low side at $d-1$. Such a $t$ exists
+since the full set fails even at $d$. At $t-1$ the low side succeeds,
+so the high side fails. Constant cuts are harmless. This proves
+both the validity and existence of the certificates. The verifier
+reconstructs the sets, traversing the supplied shared nodes with
+the actual budget and point set at every call. No search heuristic
+is part of the verification.
+\end{proof}
+
+\begin{corollary}
+At the 57-site boundary, delete a most expensive site from each of
+the two envelopes and take a cheaper result. At 116 sites price the
+two stated layouts directly. These rules are optimal for every vector
+of nonnegative prices. At 57 sites any one unavailable first contact
+can be avoided, but a pair can preclude success. At 116 exactly 14
+sites are mandatory.
+\end{corollary}
+\begin{proof}
+Nonnegative prices permit deletion whenever feasible. Two unavailable
+sites from the common eight defeat both 57-site envelopes. The two
+116-site layouts intersect in the first and last seven sites.
+\end{proof}
+
+\section{How many unavailable contacts can be tolerated?}
+Suppose an inventory $C$ of first contacts is installed. Before any
+reading the controller learns which contacts are unavailable. Those
+positions can still be active and the ordinary scans still see them.
+The controller may switch to any supported layout avoiding the unavailable
+sites. We count distinct layouts, regardless of how they are encoded.
+Call the maximum guaranteed number of unavailable contacts the tolerance.
+We continue to assume $F=\varnothing$.
+
+\begin{lemma}\label{inventory}
+Suppose $k=a-m_h>0$. A guarantee for $b$ unavailable contacts needs
+at least $k+b$ installed positions. At equality it holds exactly when
+every $k$-subset of $C$ is a successful layout available to the controller.
+In particular at least $\binom{k+b}b$ distinct layouts are necessary
+when the lower bound on inventory is attained. If $|C|=k+b$ and $H(C)$ is separable in $h$
+tests, the guarantee can be attained using two tree templates.
+\end{lemma}
+\begin{proof}
+Remove up to $b$ installed contacts. At least $k$ must remain by
+Theorem~\ref{thin}. At equality any prescribed $k$-subset can be
+the only set left, forcing precisely that layout. Conversely any
+smaller failure set leaves some $k$-subset. For the last assertion,
+choose any $k$ available contacts $P$. The hit tree for $C$ works
+on $H(P)$. The miss tree for $m_h$ positions works after relabelling
+the uncontacted sites in increasing order and lifting each cutoff to
+an ordinary physical prefix or suffix. Its shape is fixed. Thus the
+binomial count is not a storage lower bound for an algorithmic controller.
+\end{proof}
+
+\begin{theorem}\label{tolerate}
+At the deadlines below the maximum tolerances, even with all sites
+available for installation, are the displayed $b$. In every row the
+given inventory attains the minimum $k+b$ for that tolerance.
+\begin{center}\begin{minipage}{\linewidth}\centering\small
+\captionof{table}{Inventory sizes, minimum layouts and exclusions by deadline.}\vspace{3pt}\par
+\begin{tabular}{@{}rrrrlrr@{}}
+\toprule
+$D$&$a$&$k$&$b$&Inventory&Layouts at minimum&Rejected cores\\
+\midrule
+11&56&18&2&$E(4,16)$&190&63\\
+11&57&19&1&$E(4,16)$&20&---\\
+13&112&35&6&$E(9,32)$&4,496,388&197\\
+13&113&36&4&$E(8,32)$&91,390&200\\
+13&114&37&3&$E(8,32)$&9,880&162\\
+13&115&38&2&$E(8,32)$&780&165\\
+13&116&39&0&$E(7,32)$&1&---\\
+\bottomrule
+\end{tabular}
+\end{minipage}\end{center}
+\end{theorem}
+\begin{proof}
+The two boundary rows follow from Theorem~\ref{frontier}.
+For each other row \texttt{reserve.json} supplies hit and miss trees
+for Lemma~\ref{inventory} and exclusions for the following adversary.
+Forbid the first $\lceil(b+1)/2\rceil$ and last $\lfloor(b+1)/2\rfloor$
+contacts. If any successful layout remains there is one of size $k$.
+Repeat the largest-gap argument, this time keeping both orientations.
+The verifier checks $4\Delta<m^2$ in each row. Let $V$ be the exterior
+sites still available and $M$ the exterior sites adjacent to the gap.
+Skip a case if $|V|<k$ or $M\not\subseteq V$.
+Every candidate $P$ satisfies $M\subseteq P\subseteq V$. Its hit
+set therefore contains every interval meeting $M$ or containing
+more than $|V|-k$ sites of $V$. The pivot certificates exclude all
+these cores as counted in the last column. The same verifier checks
+the positive trees and all exclusions. The locations of the failures
+matter. At 113 sites, forbidding just the first five still allows
+positions 6 through 32 together with 105 through 113, as certified
+in the same file.
+\end{proof}
+
+\paragraph{Scaling the guarantee.}
+For $r=2^t$ and $112r\le a\le116r$, one has
+$D_1(a)=14+2t$ and $D_2(a)=13+2t$. Indeed the one-ended lower
+bound follows from Theorem~\ref{depth} at scale $8r$ and two binary
+searches suffice. Lift the $116$-site design to blocks of $r$ sites
+as in Section~\ref{cal}, then restrict to $a$ sites. The output count
+exceeds $4096r^2$, giving the matching lower bound.
+At $112r$ use the $41r$ contacts obtained from $E(9,32)$ instead.
+Any $35r$ suffice. The hit tree lifts by blocks and the $77$-site
+miss tree lifts to $77r$ positions in the compressed order. Hence
+any $6r$ unavailable first contacts are tolerable, even if spread
+across different blocks. We claim no matching upper bound on
+tolerance for $r>1$.
+
+Independently checked maximality certificates have also been used
+in quantitative group testing \cite{kar}. There exactly two items
+are defective and each test counts defectives in an arbitrary subset.
+The core exclusions here exploit order and the change of allowed
+tests after the first bit.
+
+\paragraph{Replay on measured data.}
+We model a frozen log with one OR response per request. In daily
+snow water equivalent at USDA NRCS SNOTEL sites 322 and 415 in
+Colorado, take all consecutive windows of the seven displayed lengths
+from 1 January through 26 April 2025. Set day one to zero and flag a
+day when the value increased from the preceding day. In each of 272
+overlapping windows try each number $j=0,\ldots,b$ of unavailable
+contacts, taking $\lceil j/2\rceil$ from the left edge and the rest
+from the right. Use the first $k$ remaining inventory sites in index
+order. Across 754 runs the two templates recovered every output
+within budget using 8383 responses. Separate balanced bisections
+used 9344. Doubling the probe length from each end before binary
+refinement used just 5286 but exceeded the deadline 32 times.
+This illustrates the difference between average work and a hard
+guarantee. These are simulated response counts on overlapping data,
+with no claim of independent trials, field deployment or speedup
+on a common physical device.
+
+\section{The cost of reporting failures}\label{advice}
+
+An inventory count does not specify how much information must cross the
+interface between a diagnostic unit and a reader. To separate them,
+let $D$ in this section denote the \emph{set of unavailable contacts}.
+An encoder knows $D$ before the snapshot and sends a single fixed-length
+binary word to the reader. It knows nothing about the alarms. The
+reader sees this word and the one-bit answers, with no other access to
+the failure pattern. We count the word length separately from the
+number of answers, which includes the mandatory first OR. There are no
+spurious hits. In particular an unavailable contact can still be an
+active site and affect every later scan that contains it.
+
+In the fixed inventory model the gate reads all surviving contacts
+of the inventory $C$. In the switching model the device may choose any
+pool $P_D\subseteq [a]\setminus D$ as a function of $D$, without having
+to tell the reader what it chose. There is no price or inventory limit
+in the latter model. We allow failures anywhere in the bank. For a fixed
+inventory it suffices to consider failures within it.
+
+\begin{theorem}\label{communication}
+Let $r=2^t$, $a=112r$, and allow at most $6r$ unavailable contacts.
+At $13+2t$ responses every switching protocol needs at least $r$
+diagnostic bits. At most $25r$ bits suffice, even for the fixed
+inventory $E(9r,32r)$. For this inventory at least $12r$ bits are
+necessary. At $14+2t$ responses even switching needs at least
+$3r+1$ different messages. At $15+2t$ responses zero bits suffice. This last deadline
+is the smallest allowing zero bits, even with switching.
+\end{theorem}
+
+The two extra readings have value because they change the permitted depth
+of the entire continuation. They do not convey a linear number of failure
+bits. The controller can instead stop using the identity of the surviving
+contacts.
+
+\paragraph{Prior work on information at the encoder.}
+Coding for computation \cite{orl,cha} and zero-error distributed
+compression \cite{zha} motivate grouping inputs by a common message.
+For example \cite[Section III]{zha} treats covering and partition
+numbers for a set system. The elementary covering count below is used
+in this spirit. Basu, Seo and Varshney \cite[Section III]{basu} use
+hyperedges to group inputs whose function values admit a common
+approximation under side information. Here a message must support a pair of bounded-depth
+search trees. We bound the size of a class using the geometry of
+ordered tests. In group testing with adversarial deletions
+\cite[Section 1.3]{gan}, outcomes can disappear from a sequence.
+In our problem all answers arrive, but the first test has a changed
+support.
+
+\begin{lemma}\label{clipped}
+The region
+\[
+       \{(x,y):x,y\in\mathbb Z_{\ge0},\quad
+           x+y<80r,\quad x,y\le64r\}
+\]
+needs at least $13+2t$ one-ended tests.
+\end{lemma}
+\begin{proof}
+Write $(m,u;c)$ if $T_m$ clipped at $x,y\le u$ needs at least $c$
+tests. We can pass to $(n,v;c+1)$ whenever
+\[
+ i+j+2\ge c,\qquad n\ge 2^i+\max(m,2^j),\qquad
+ v\ge\max(2^i+u,2^j).
+\]
+Indeed, if the first cut $x<k$ has $k\le2^i$, the high side contains
+the old region shifted by $2^i$ in $x$. Otherwise the low side
+contains $K_{i+1,j+1}$ from Theorem~\ref{depth}. The removed corner
+makes the weak inequality for $n$ sufficient. Exchange the axes
+for a cut on $y$. The base $(32r,16r;2t+10)$ follows by using
+$K_{t+5,t+5}$. With $(i-t,j-t)$ successively $(3,5),(4,5),(4,6)$
+the new dimension pairs divided by $r$ are $(40,32),(56,48),(80,64)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{communication}]
+Fix a nonempty message class $\mathcal L$ of failure patterns. Let
+$C_*=\bigcup_{D\in\mathcal L}P_D$, $U=[a]\setminus C_*$ and $m=|U|$.
+A common hit tree must separate $H(C_*)$ because $H$ preserves unions.
+A common miss tree must separate
+$\bigcup_{D\in\mathcal L}N(P_D)$. It must in particular separate
+every pair from $U$ and emptiness. Compressing in order and using
+Lemma~\ref{clipped} gives $m<80r$.
+
+\emph{There is a long common gap.}
+Let $g_i$ be the lengths of the consecutive runs of $U$. The hit tree
+has at most $4096r^2$ leaves. By the gap identity of Section~6,
+\[
+ \sum_i g_i^2\ \ge\ (112r)^2+112r-m-8192r^2
+                         \ >\ 4352r^2.
+\]
+Thus $m>65r$. Some gap has length greater than $64r$. Indeed, with
+each length capped at $64r$ and total below $80r$, the sum of squares
+is at most $(64r)^2+(16r)^2$. This follows by moving units from a
+smaller to a larger run until one becomes empty or the other is full.
+
+\emph{Few sites can ever be missed.}
+Choose that long gap. Let $V_R$ be the sites of $C_*$ on its right
+that are absent from at least one $P_D$ in this class. We claim
+$m+|V_R|<80r$. Otherwise take $U$ and enough of $V_R$ to obtain
+$80r$ sites. In their compressed order the first $64r+1$ sites
+belong to $U$, since the gap alone has that many positions preceding
+$V_R$. Every pair whose first site is among these sites is possible
+on a miss. Indeed, if the second site belongs to $V_R$, choose a
+pattern omitting it. The first site is always omitted. This embeds
+the entire region in Lemma~\ref{clipped} by the usual endpoint
+coordinates on the compressed order. Physical cuts restrict to
+ordered cuts or constants there. The common miss tree would need
+more than $12+2t$ tests. By reflection $m+|V_L|<80r$ on the left too.
+
+Every failed site in the class lies in $U\cup V_L\cup V_R$, since a
+failed site cannot be selected. Hence the union of all failure patterns
+with this word has size at most
+\[
+                 m+2(80r-1-m)<95r.
+\]
+Cover just the patterns of size $6r$. For $B$ diagnostic bits this gives
+\[
+   2^B\ \ge\ \frac{\binom{112r}{6r}}{\binom{95r}{6r}}
+         \ \ge\ (112/95)^{6r}> 2^r .
+\]
+This argument allows a different physical first set for every pattern
+in the same class.
+
+\emph{The fixed inventory.}
+For the lower bound restrict attention to failures of exactly $6r$
+contacts among the last $32r$ installed sites. The middle $71r$ sites
+are always uncontacted. If a word's failure patterns together contain
+$9r$ distinct sites, append that many to the middle in order.
+As above the miss tree would contain the clipped region. Thus
+\[
+       2^B\ge\frac{\binom{32r}{6r}}{\binom{9r-1}{6r}}\ge 2^{12r}.
+\]
+For the last inequality increase $9r-1$ to $9r$ in the denominator.
+The first $3r$ factors in the ratio of falling products are at least
+$7/2$ and the remaining $3r$ at least $14/3$. Their paired product
+exceeds $16$.
+
+Pad the failures inside the inventory to a set of size $6r$ and send
+its index. The full inventory hit tree remains valid. On a miss the
+reader deletes the contacts outside the padded set, leaving $77r$
+possible sites. Use the lifted miss tree of Theorem~\ref{tolerate}.
+This code works without disabling any extra contacts. The binomial
+theorem bounds its alphabet by
+\[
+ \binom{41r}{6r}\le
+ \left(\frac{41^{41}}{6^6\,35^{35}}\right)^r<2^{25r}.
+\]
+Indeed, retain the term of degree $6r$ in the first variable in the
+expansion of $(6+35)^{41r}$.
+
+\emph{The intermediate deadline.}
+The miss tree of each used word lacks some nonempty pair since
+Theorem~\ref{depth} requires $14+2t$ cuts for the full triangle.
+Pick one such pair per word. If there are at most $3r$ words,
+disable all their endpoints. This is permitted. Whichever word the
+encoder uses, activating just its chosen endpoints realizes the
+missing pair on a miss, independently of how the first mask is
+chosen. For the fixed inventory only installed endpoints need fail.
+
+\emph{No diagnostic word.}
+The reader can ignore the first bit and use two binary searches in
+$14+2t$ further tests. Conversely every nonempty endpoint pair can
+occur on a miss by disabling its two endpoints and activating just
+those positions. Disabling a single site suffices for equal endpoints.
+For a fixed inventory one need only disable those endpoints belonging
+to it. Thus a common miss tree must solve the full one-ended problem.
+Theorem~\ref{depth} at scale $8r$ proves the required lower bound.
+\end{proof}
+
+\subsection*{Exact communication at 112 sites}
+\begin{theorem}\label{bits}
+For the fixed inventory $E(9,32)$ and up to six unavailable contacts,
+the exact minimum number of diagnostic words at thirteen responses is
+$\binom{41}{6}=4\,496\,388$, or 23 fixed-length bits. At fourteen
+responses exactly four words are necessary and sufficient, even if
+any subset of the nine left contacts is removed. The four-word
+minimum also holds if the first pool can be switched arbitrarily
+after failure, by Theorem~\ref{communication}. On the full bank five are
+necessary if at least one used word guarantees that a particular
+installed contact is available. At fifteen responses one word suffices.
+\end{theorem}
+\begin{proof}
+For a pattern of six failures the miss positions form a 77-set.
+For two distinct patterns these sets have union of size $77+s$
+and differences of size $s$ each, where $1\le s\le6$. In their
+compressed union, every nonempty endpoint pair is possible on a miss
+except those going between the two differences. These account for
+exactly $s^2$ unordered pairs. A common message requires one tree
+for all remaining pairs, even discarding emptiness.
+
+Let $L_d(n,a,b)$ denote the maximum number of points that can be
+separated at depth $d$ in $T_n$ restricted to $x<a$ and $y<b$.
+We may retain any subset. An empty shape has value zero and any
+nonempty one has value one at depth zero. At higher depth take the
+maximum of one and all the following sums and their axis exchanges.
+\[
+ L_{d-1}(n,k,b)+L_{d-1}(n-k,a-k,b),\qquad 1\le k<a.
+\]
+Each term follows by translating the high child to the origin.
+Conversely the two optimizing subsets can be joined by this cut.
+Normalize $a,b$ down to $n$ if larger, and $n$ down to $a+b-1$ if
+larger. These operations preserve the shape. The recurrence gives
+the following integer table, reproducible with \texttt{packing.cpp}.
+\begin{center}\begin{minipage}{\linewidth}\centering\small
+\captionof{table}{Required and available omissions for pairs of six-failure patterns.}\vspace{3pt}\par
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$s$&1&2&3&4&5&6\\
+\midrule
+$n=77+s$&78&79&80&81&82&83\\
+$\tau(n)-L_{12}(n,n,n)$&2&8&24&43&66&92\\
+Pairs absent from the union&1&4&9&16&25&36\\
+\bottomrule
+\end{tabular}
+\end{minipage}\end{center}
+Each column requires more omissions than are available. Hence different
+six-failure patterns must have different words. Conversely pad any
+smaller pattern to six and send its subset index. A miss is covered
+by the padded miss tree and a hit by the full inventory tree. The
+result follows since $2^{22}<\binom{41}6<2^{23}$.
+
+\emph{Four words at fourteen readings.}
+Here is a construction using only the 32 contacts on the right.
+Its proof does not use the support exclusions below.
+For each word $w$, let $G_w$ be a graph on contacts. Word $w$
+is available when the failure set contains no edge of $G_w$.
+Transmit the first available word in the order $00,01,10,11$.
+Throughout this construction intervals of sites include both ends.
+Partition the suffix by the sets below.
+\[
+\begin{array}{ll}
+ P=[81,84], & Q=\{89,90,91,96,99\},\\
+ R=[92,95], & X=\{105,106\},\\
+ Y=\{107,108\}, & Z=[109,112],\\
+ I=\{85,86,87,88,97,98,100,101,102,104\},
+   & J=\{103\}.
+\end{array}
+\]
+Write $K(A)$ for the edges of the clique on $A$, and $A*B$
+for all unordered pairs between disjoint sets. Put
+$L=\{(89,91),(90,96),(91,96)\}$.
+The following display gives the complete lists, with each singleton
+edge enclosed in braces.
+\begin{align*}
+G_{00}={}&\bigl(((P\cup Q)*X)\setminus\{(99,106)\}\bigr)
+ \cup (K(Q)\setminus L)\cup\{(81,83)\},\\
+G_{01}={}&((P\cup R\cup J)*Y)\cup K(R\cup J)
+ \cup K(Y)\cup\{(82,83)\},\\
+G_{10}={}&((Q\cup R)*Z)\cup K(Z)\cup L,\\
+G_{11}={}&K(I).
+\end{align*}
+
+\emph{Coverage.}
+The first three graphs meet pairwise on $P,Q,R$ and have no
+common vertex. Their edges are distinct across colors. An edge
+of any one graph cannot touch both other supports, because
+no edge joins its two shared sets. Thus three selected edges
+have at most one intersecting pair. That pair has three vertices,
+so at least five distinct vertices occur. The last edge contributes
+two more. A set of six failures therefore leaves a word available.
+The bound seven for blocking \emph{these lists} is attained by
+$\{81,82,83,85,86,89,91\}$.
+
+\emph{Decoding.}
+A miss with distinct endpoints $i<j$ cannot have
+$(i,j)\in G_w$. Both sites would have failed, contradicting
+availability. The miss tree for $w$ handles all other labels,
+even if some are impossible under the priority rule. A hit implies
+that the interval between the endpoints meets the full inventory,
+so the full hit tree is valid as well. No assumption about the
+interior of the active set is needed. These arguments still apply
+if any subset of the nine left contacts is removed.
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\captionof{table}{The four miss trees and the common hit tree at fourteen readings.}\vspace{3pt}\par
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+&$00$&$01$&$10$&$11$&hit\\\midrule
+Excluded edges on a miss &25&30&45&45&---\\
+Required tree labels &6304&6299&6284&6284&3772\\
+Labels at depth 13 &5060&5046&5020&5028&2428\\
+\bottomrule
+\end{tabular}
+\end{minipage}\end{center}
+The last row refers to the trees in \texttt{fourTrees.json}.
+The common hit tree can also be taken from the tighter deadline.
+Here is a reproducible finite certificate check for the table.
+Form all $6328$ labels $1\le i\le j\le112$ and the empty label.
+For a miss discard precisely the listed pairs. For a hit keep
+precisely the nonempty labels with $i\le9$ or $j\ge81$.
+Read each internal record $(b,k,l,r)$ from the one-based node
+pool. Check $b\in\{0,1\}$ and $1\le k\le112$. Partition its
+labels by $i\le k$ for $b=0$, or $j\ge113-k$ for $b=1$,
+with the empty label always false. Recurse on pointers $l,r$
+with true and false, respectively, decrementing a budget initially
+equal to 13. Reject internal nodes with zero budget. Pointer zero
+must receive a single label. This gives a physical scan at every
+node and a unique output at each leaf. For independent generation
+one can try both coordinates at each rectangle, moving a trial
+cut down when its low child is infeasible and up when its high
+child is infeasible. Restriction proves both monotonicities.
+The four miss certificates and the full alphabet minimum are
+also checked by the Lean kernel in \texttt{ExactFour.lean} and
+its imports.
+
+Take the failure set $\{81,82,83,89,91,104\}$. The first
+three lists are blocked by $(81,83),(82,83),(89,91)$, respectively.
+The word is $11$. With active sites $\{81,83,104\}$ the first
+response is zero. Replacing 83 by 84 changes it to one.
+Both branches return $(81,104)$ within the deadline.
+
+\emph{Cost of a report.}
+Thus the fixed inventory has the exact frontier
+$(13,23),(14,2),(15,0)$ in readings and bits.
+For a diagnostic bit priced at $\lambda\ge0$ times a reading,
+the least worst-case cost is
+\[
+          \min\{13+23\lambda,\ 14+2\lambda,\ 15\}.
+\]
+The budget of fourteen is optimal exactly on $[1/21,1/2]$.
+Indeed, no twelve responses suffice even for a fixed failure pattern,
+since there are 6329 outputs and the message is then fixed.
+More than fifteen readings cannot improve the cost.
+
+
+\emph{Five words under a group restriction.}
+Number sites from one. Split the right contacts into
+\[
+ A=[96,105],\qquad B=[81,112]\setminus A
+\]
+and split the nine left contacts into three consecutive triples.
+Report a right group containing at most one failure, or a left
+triple with no failures. At least one option is possible, since
+blocking them all costs $2+2+1+1+1=7$ failures. A miss after a
+triple report permits deletion of these three sites. The certificate
+\texttt{tree109.json} handles the remaining 109 sites. A right report
+for $S=A$ or $B$ allows a miss at a single site of $S$, but rules
+out two distinct endpoints there. On the full 112 sites let
+\[
+ W(S)=W_{112}\setminus\{(i-1,112-j):i,j\in S,\ i<j\},
+\]
+where $W_{112}=T_{112}\cup\{(112,112)\}$. The two trees in
+\texttt{groups.json} separate all $6284$ and $6098$ respective
+labels in thirteen scans. For either type of report use the
+unchanged full hit tree. All five messages are used in the supplied
+encoder.
+
+\emph{A necessary condition for four words.}
+For each used word form a family of forbidden sets. Include each
+installed site which is never failed under the word, as a singleton.
+Also include a pair of distinct installed sites if these never fail
+together but each fails separately in the class. The family is
+nonempty. Otherwise every endpoint pair could occur on a miss.
+Selecting one forbidden set of each word must cost at least seven
+distinct sites in total. Indeed, failing their union would block
+every word. This condition is also sufficient for coverage if a
+class is defined by avoiding all its forbidden sets. In this
+formulation we minimize the size of a union of representatives,
+as in the minimum rainbow subgraph problem \cite{sch,rain}, here
+with possible singletons and repeated edges across colors. The
+proper-coloring hypothesis in \cite[Theorem 3.1]{sch} would require
+edges of one word to be disjoint. We allow arbitrary degrees and
+impose a search-tree constraint on each color separately.
+
+Consider a word without singletons and let $S$ be the union of its
+forbidden pairs. Its miss image contains $W(S)$. In fact, equal
+endpoints need at most one failure, as do pairs involving an
+uninstalled site. All pairs of installed sites outside the
+forbidden family can fail together. In each case activate just
+the specified endpoints.
+
+\emph{Three such supports cannot be disjoint.}
+The following finite bound grants the word all nine left contacts
+for free. Put $R=S\cap[81,112]$. If $W([1,9]\cup R)$ can be
+separated in thirteen scans, then $|R|\ge10$, and
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\captionof{table}{Necessary early contacts when the right support is small.}\vspace{3pt}\par\(\displaystyle
+\begin{array}{c|rrr}
+\text{upper bound on } |R| &10&11&12\\ \hline
+\text{minimum }|R\cap[81,105]| &10&9&6
+\end{array}
+\)\end{minipage}\par\smallskip\noindent
+Here and below, failure of the enlarged allowance rules out the
+original support by restriction. For three disjoint right supports
+the sorted sizes would have to be $(10,10,10)$, $(10,10,11)$,
+$(10,10,12)$ or $(10,11,11)$. They require respectively at least
+$30,29,26,28$ sites in a section of length $25$.
+
+For reproducibility we specify the calculation. Give each right site
+a Boolean variable for membership in $R$, assign constant true to
+the left contacts and false to other sites. A nonempty label is
+droppable precisely when its endpoints are distinct and both
+variables hold. Emptiness is mandatory. For a rectangle and a
+depth budget compute a Boolean function. At zero depth at most
+one label may remain. This predicate can be accumulated by tracking
+whether zero or at most one label has been kept. At positive depth
+take the disjunction over all grid cuts on either axis of the
+conjunction of the two child functions at one less depth. Rectangles
+with at most one label are immediately true. Constant cuts are
+unnecessary since a tree can contract them. This recurrence is
+exact by induction on depth.
+
+The implementation \texttt{shapes.cpp} prunes true states by keeping
+every label and false states by dropping every potentially droppable
+label. In both constant tests it searches the cut positions by
+monotonicity. The second program \texttt{support.cpp} evaluates the
+circuit by ordered binary decision diagrams \cite{bry}. At a
+variable node the least weight of an accepting path is the minimum
+of the low child's value and one plus the high child's value, with
+terminal values infinity and zero. Replacing a subfunction of
+minimum weight above twelve by false preserves all assignments of
+weight at most twelve, also when the node has several parents.
+Finally \texttt{support\_check.py} repeats the path recurrence
+with the remaining cardinality as a budget and charges only sites
+through 105. Skipped variables may be set to zero. This gives the
+displayed table without enumerating the trees.
+
+Two words with singletons are impossible, as their two singleton
+witnesses and two further pairs cost at most six failures. With one
+such word the other three supports must be disjoint. Any intersection
+would allow the choice of two incident pairs, the remaining pair and
+one singleton at total cost at most six. The table excludes this
+case. Together with Theorem~\ref{communication} this proves all
+claims.
+\end{proof}
+
+\begin{proposition}\label{triangle}
+A four-word protocol exists precisely if there are four nonempty
+simple graphs on the installed sites satisfying the following tests.
+Each graph's deleted labels are the endpoint pairs corresponding
+to its edges. The remaining labels, including emptiness, must admit
+a thirteen-scan tree. No edge is repeated between graphs. The
+intersection graph of the four vertex supports must be a triangle
+and an isolated vertex. No contact belongs to three supports and
+no edge of one graph has its two ends in two distinct other supports.
+\end{proposition}
+\begin{proof}
+For necessity take the forbidden pairs. A repeated edge, a vertex
+in three supports or an edge joining two other supports lets three
+or fewer choices save two sites, contrary to the required seven.
+Two disjoint intersections also save two. Thus any two edges of
+the intersection graph meet. Such a graph is a star with possible
+isolates, or a triangle with an isolate. Indeed, given two edges
+at one center the only edge avoiding that center must connect
+their other ends. The star case gives three disjoint supports,
+already excluded.
+
+Conversely select one edge per graph. The isolated graph uses two
+fresh vertices. The three other edges use at least five. Otherwise
+two distinct edges coincide, all three meet at one vertex, or
+one edge joins the other two at its opposite ends. Each is excluded.
+Thus at most six failures cannot contain an edge of every graph.
+Send the index of any graph containing no fully failed edge. On a
+miss its deleted labels are impossible. On a hit use the full hit
+tree.
+\end{proof}
+
+\begin{corollary}
+Suppose each diagnostic word names a set of contacts and promises
+either zero failures or at most one failure in that set. Require
+the reader to work from that promise alone, for every allowed
+failure pattern satisfying it. At fourteen readings the optimum is
+five words, hence three fixed-length bits.
+\end{corollary}
+\begin{proof}
+Use the five words constructed above. For the reverse inequality
+take the full class of patterns satisfying each promise, allowing
+overlap. The forbidden-set argument applies to covers. Unless
+some contact is guaranteed, each graph is a clique on the named
+set. No clique in the triangle can meet both other supports.
+Indeed, the intersections must occur at different vertices, and
+the edge between those vertices is forbidden by
+Proposition~\ref{triangle}.
+\end{proof}
+
+A rainbow triangle as in Frankl~\cite{frankl} is one forbidden
+selection. A three-edge path on four vertices with distinct colors
+is forbidden too. He et al.~\cite[Theorem 4]{herain} maximize
+an edge-count product for three graphs without a rainbow triangle
+when all pairs are colored and the ground set is sufficiently
+large. Aharoni et al.~\cite[Theorem 8]{ahmatch} guarantee the
+existence of a rainbow matching under collective matching conditions.
+Here \emph{every} choice of representatives must be expensive
+and each color must admit a separate ordered tree.
+
+\paragraph{How much freedom is there in the encoder?}
+Keep the support of each printed graph fixed and allow only additions
+to its edge list. Require coverage of every six-failure pattern.
+There are exactly $5184$ such labeled extensions, including the
+original, with $16$ maximal ones. Each works with the same trees.
+Indeed, a repeated edge or an edge meeting the two other triangle
+supports would contradict coverage. By the same three-edge argument
+these are the only restrictions. The four unused edges of $K(P)$
+may each be left out or placed in either of the first two graphs.
+The two edges $(99,106),(105,106)$ are optional in the first graph.
+The four edges of $P*J$ are optional in the second. All other
+eligible slots are filled. This gives $3^4 2^6$ choices, of which
+$2^4$ leave no further addition. All induce distinct first-available
+encoders. A difference in the first graph is seen by disabling just
+the endpoints of the differing edge. If the first graphs agree,
+disable the endpoints of a differing second edge together with
+89 and 105. The first graph is then blocked and neither of the two
+extra sites belongs to the second. This count concerns extensions
+of the displayed lists, without a uniqueness claim for the protocol.
+
+The strict inequalities in the packing calculation matter. At ten further
+tests two different miss sets of maximum size 38 can share a tree.
+On 39 positions omit site 5 in one and site 6 in the other. Their
+combined labels include emptiness and omit just $(5,6)$. The
+accompanying check constructs a common tree. A count of physical
+layouts alone would therefore be insufficient as a communication
+lower bound.
+
+
+\subsection*{The cost of excluding endpoint pairs}
+
+Write $L=[1,9]$ and $R=[81,112]$. Call an edge within $R$ a right
+edge, and an edge between $L$ and $R$ a cross edge. A graph is
+\emph{feasible} if the full grid with its edges deleted, including
+the empty label among the retained points, admits thirteen cuts
+along each path.
+
+\begin{theorem}\label{trade}
+Among feasible graphs with at most $r$ right edges, the minimum
+number of cross edges, even allowing every edge within $L$, is
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\captionof{table}{Minimum number of cross edges by right-edge allowance.}\vspace{3pt}\par\(\displaystyle
+\begin{array}{c|rrrr}
+r&0,1&2,\ldots,7&8,\ldots,23&24\text{ or more}\\ \hline
+\text{cross edges}&108&68&34&0.
+\end{array}
+\)\end{minipage}\par\smallskip\noindent
+Every minimum is attained without an edge inside $L$.
+If a feasible graph has no feasible right-only subgraph, its
+cross edges use at least seventeen distinct right contacts.
+This rises to eighteen for $r\le1$. Both bounds are sharp.
+\end{theorem}
+
+\begin{proof}
+Use the rectangle recurrence in Theorem~\ref{bits}, with a distinct
+variable per deletable pair. A witness takes one input at each
+disjunction and both at each conjunction. Conjunctions join
+disjoint label sets, including in the depth-zero scan, which
+joins a new label to a processed prefix. Thus a selected pair
+is charged once. A state that already fits uses the empty
+witness. Replacing such a state by true can only discard
+unnecessary deletions. Every feasible input still contains a
+witness, and every witness gives a feasible input.
+
+For each gate keep the least cross count at each budget
+$0\le r\le24$, capping at 109. Use zero for true and 109 for false.
+The costs for a left edge, a cross edge and a right edge are,
+respectively, zero, one, and zero when $r\ge1$ or 109 otherwise.
+Take pointwise minima at disjunctions. At conjunctions use
+\[
+   (f*g)(r)=\min\bigl(\{109\}\cup
+     \{f(s)+g(r-s):0\le s\le r\}\bigr).
+\]
+The cap commutes with both operations. The root row, calculated in
+\texttt{frontier.cpp}, changes at $0,2,8,24$ as displayed.
+The four lists in \texttt{trade.json} attain these costs.
+The check in \texttt{test\_trade.py} reconstructs each tree
+by a separate bit-set algorithm and replays every retained label.
+
+For distinct contacts, give a variable to each member of $R$.
+A cross edge requires its right variable. All other edges are
+free. At each gate compute existence predicates for an arbitrary
+witness, a witness using an edge incident to $L$, and witnesses
+using zero or at most one right edge. Disjunction acts componentwise.
+At a conjunction the ordinary predicate and the zero predicate
+each require both corresponding inputs. To use a left contact
+require it on one side with an arbitrary witness on the other.
+To spend at most one right edge require this bound on one side
+and zero on the other, in either order. These rules also specify
+the leaf cases directly by edge type.
+
+The program \texttt{crossing.cpp} compares the resulting reduced
+ordered decision diagrams with the cardinality predicates obtained
+by the recurrence $T_{i,k}=T_{i+1,k}$ when variable $i$ is absent
+and $T_{i,k}=T_{i+1,k-1}$ when present, with $T_{i,0}=1$ and
+$T_{113,k}=0$ for $k>0$. The last three root predicates are
+$T_{81,17},T_{81,18},T_{81,18}$, respectively. Equality uses
+canonical node identifiers after comparing full tuples.
+If no right-only witness suffices, some selected edge must use $L$.
+For sharpness at seventeen take all pairs in
+$\{1,2,7,8\}\times[81,97]$ and the two edges
+$\{95,96\},\{96,97\}$. The zero-right-edge witness uses eighteen
+right contacts.
+\end{proof}
+
+\begin{corollary}\label{reduce}
+If four words suffice, the isolated graph and at least two triangle
+graphs can be chosen entirely on $R$. The fourth graph may be taken
+maximal subject to the other three. In this choice the isolated support has
+between ten and thirteen sites, at most twelve if the last graph
+requires a left contact.
+\end{corollary}
+\begin{proof}
+In the triangle let $W$ be the right sites outside the isolated
+support, so $|W|\le22$. Suppose two triangle supports intersect
+$R$ in sets $X,Y$ with $|W\setminus X|,|W\setminus Y|\le5$.
+All right edges of the third graph lie in the union of the cliques
+on these complements. Indeed, it may neither use a site common to
+$X,Y$ nor join their exclusive parts. It thus has at most
+$2\binom52=20$ right edges and at most ten right sites, contradicting
+Theorem~\ref{trade}. Two triangle graphs needing left contacts
+would both have at least seventeen right sites. An isolated graph
+needing left contacts would leave $|W|\le15$, while each triangle
+graph needs ten right sites by Theorem~\ref{bits}. Both alternatives
+give the contradiction just proved. Restrict the three indicated
+graphs to right edges. This preserves feasibility and the seven-site
+condition. The triangle persists since three disjoint supports
+remain impossible.
+
+More explicitly, complete the isolated graph to a clique on $A$.
+Let $B,C$ be the two right-only triangle graphs with supports
+$S_B,S_C$. Put $H=S_B\cap S_C$ and let $N$ consist of $H$ and
+its neighbors in $B$ or $C$. The last graph can use exactly the
+following allowance. Take every edge on $L\cup(R\setminus(A\cup N))$
+except those already in $B,C$ and those joining $S_B$ to $S_C$.
+Indeed, touching $H$ gives triple membership. Touching a neighbor
+of $H$ produces a forbidden joining edge in $B$ or $C$. All remaining
+restrictions follow directly from Proposition~\ref{triangle}.
+Conversely adding any or all allowed edges preserves the seven-site
+condition. If the last graph needs the left side then
+$|A|+|N|\le15$. This last bound need not be imposed when all four
+graphs work on the right alone. We have $|N|\ge3$. With one
+common vertex the two incident edges reach different neighbors.
+With two common vertices both graphs cannot rely on their sole
+internal edge. Thus $|A|\le12$ in the case needing left contacts.
+
+In the remaining case take all four graphs on $R$. Let $x,y,z$
+be the sizes of the triangle supports and $h$ the total number
+of sites belonging to two of them. Each size is at least ten.
+Among the three complete support graphs each pair of double
+memberships costs one potential edge. Sites shared by the same
+two graphs would duplicate it. Sites shared by different pairs
+cannot be joined in their one common graph. Hence
+\[
+  72\le\binom{x}{2}+\binom{y}{2}+\binom{z}{2}-\binom{h}{2}.
+\]
+If the union had size at most eighteen we would have
+$h\ge x+y+z-18$. Substituting this lower bound makes the right side
+at most $3\binom{10}{2}-\binom{12}{2}=69$, since increasing any
+of the three sizes by one decreases the expression. Thus the union
+uses at least nineteen right sites, leaving at most thirteen for $A$.
+\end{proof}
+
+\paragraph{Excluding two ten-site supports.}
+In the case needing left contacts, $|A|=|S_B|=10$ is impossible.
+Here is an additional finite check. Enumerate the ten-element
+right supports using the diagram in Theorem~\ref{bits}. A skipped
+variable must be absent on a path of minimum weight ten.
+This gives $9579$ candidates and $27\,648$ ordered disjoint pairs
+$(A,S_B)$. Loop over nonempty $H\subseteq S_B$ of size at most
+five. For a support $S$ containing $H$, let $d(S,H)$ be the least
+size of a set $D\subseteq S\setminus H$ for which the following
+right-only graph is feasible. Include the cliques on $H$ and
+$S\setminus H$, and all edges from $H$ to $D$. Assign infinity
+if no such $D$ exists. Put $S'=(R\setminus(A\cup S_B))\cup H$.
+A necessary condition is
+\[
+ |H|+d(S_B,H)+d(S',H)\le5 .
+\]
+Indeed, the neighbors outside $H$ in the two graphs are disjoint,
+and enlarging $S_C$ to $S'$ can only help. Both graphs are even
+allowed all edges inside $H$. With the last term omitted the counts
+of surviving triples in order of $|H|=1,\ldots,5$ are
+$99\,038$, $90\,162$, $17\,598$, $0$, $0$. None survives both terms.
+The program \texttt{tens.cpp} evaluates the Boolean recurrence
+for these graphs, trying the neighbor sets in increasing size up
+to the remaining budget. For a $k$-site support it may discard
+any branch requiring more than $\binom{k}{2}$ edges. Inside costs
+are computed by addition and minimum. The cost outside a node
+is bounded below by the cheapest root path, adding the sibling's
+inside cost at each conjunction. These prunings preserve every
+witness on the support.
+
+\paragraph{Excluding a one-contact overlap in the mixed case.}
+Assume $|H|=1$. The three sizes $|A|,|S_B|,|S_C|$ sum to at
+most $33$, with at most $26$ memberships on sites $81$ through
+$105$. The table in Theorem~\ref{bits} leaves, in sorted order,
+$(10,10,12),(10,10,13),(10,11,12)$. Since $|A|\le12$, the
+preceding two-ten exclusion eliminates $(10,10,13)$ and leaves
+$(10,10,12)$ only for $|A|=12$. In this last case enlarge one
+ten-site triangle support to eleven by adding the unused site.
+This cannot increase the minimum neighborhood cost.
+
+For $(10,11,12)$ enumerate ten- and eleven-site supports.
+In addition to accepting paths of weight eleven, include every
+one-site enlargement of a weight-ten path. This covers skipped
+variables, yielding $504\,721$ distinct eleven-site sets. If the
+two supports meet, the twelve-set is their complement. Otherwise
+the twelve-set is their complement plus the shared contact in the
+nonisolated support. Test membership with the same diagram.
+The minima of $d(S_B,H)+d(S_C,H)$, with each term capped at five,
+are $5,4,4$ in order of $|A|=10,11,12$ (\texttt{single.cpp}).
+They exceed the respective limits $4,3,2$. Thus in the mixed
+case the two right-only triangle supports meet in at least two
+sites. Neither calculation decides the entirely right-only case.
+
+
+\subsection*{Removing the left bank}
+
+Call a graph \emph{feasible} if removing its edge labels from the full
+miss region permits thirteen further scans. Write $J=[81,105]$ and
+$T=[106,112]$. We use the following two costs on the right bank.
+The cost $m(U)$ is the fewest edges in a feasible graph supported
+on $U$. The cost $f(P)$ is the fewest edges \emph{outside} the
+clique on $P$ in a feasible graph anywhere on $R$. Impossible
+requirements have infinite cost. Both functions are nonincreasing
+under inclusion.
+
+\begin{lemma}\label{prices}
+Every feasible graph on $R$ using at most eight sites of $J$ has at
+least 51 edges. On ten sites the minimum is 25. Avoiding contact 83
+raises the minimum to 30 on arbitrary supports and to 36 on ten sites.
+On ten sites avoiding either specified contact 104 or 105 costs at
+least 34 edges. The following entries minimize $f(P)$ subject to
+the row size and at least the column number of sites in $T$.
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\captionof{table}{Minimum $f(P)$ by size and required number of tail sites.}\vspace{3pt}\par\(\displaystyle
+\begin{array}{c|rrrr}
+ |P| &0&1&2&3\\\hline
+ 8&5&6&6&8\\
+ 9&1&3&3&6
+\end{array}
+\)\end{minipage}\par\smallskip\noindent
+Among nine-sets the 14 of cost one and 820 of cost two yield
+196 unordered disjoint pairs of combined cost at most three.
+None leaves a feasible twelve-set in its complement. Among the
+800 nine-sets of cost three with at least two tail sites, no two
+are disjoint.
+\end{lemma}
+
+\begin{proof}
+We give the finite verification so that each bound can be tested
+independently. Evaluate the rectangle circuit of
+Theorem~\ref{bits} by taking minima at alternatives and adding
+at conjunctions. Child rectangles are disjoint, so an edge cannot
+be charged twice. Disable every edge meeting the left side.
+For $m$, a right edge costs one if both ends are selected, infinity
+otherwise. For the first bound select all seven tail sites
+unconditionally and allow eight further selections. For $f$,
+charge zero on the selected clique and one elsewhere.
+
+The program \texttt{mixed\_cost.cpp} stores these integer functions
+by ordered decision diagrams. Branch on the earliest unresolved
+variable of either operand and apply the operation recursively on
+both branches, decrementing the selection budget on a high branch.
+A terminal returns its value. Replace values above the cap by infinity.
+The cap for $f$ is ten. For its evaluation on at most ten sites,
+a witnessing tree then uses at most $45+10$ edges, so the same
+inside and outside pruning as before applies. The caps for the
+eight-core calculation and the ten-site calculation are 70 and 45.
+No asserted minimum exceeds its cap. The remaining checks
+enumerate subsets of the indicated sizes and test disjointness
+(\texttt{mixed\_facts.cpp} and \texttt{mixed\_balance.cpp}).
+\end{proof}
+
+\begin{theorem}\label{project}
+At fourteen readings the existence of a four-word protocol is
+the same for all $512$ inventories $R\cup L'$ with $L'\subseteq L$.
+If one works, a common encoder observing only failures in $R$
+works for every one of them. In the four-graph criterion it suffices
+to use right edges alone.
+\end{theorem}
+
+\begin{proof}
+First take the full inventory. Suppose the fourth graph in
+Corollary~\ref{reduce} requires left edges. Write $a=|A|$,
+$h=|H|$ and $P=S_B\setminus H$, $Q=S_C\setminus H$. Pad $P,Q$
+by assigning every unused right site outside $A$ to either part,
+without adding edges. Relabel so $b=|P|+h\le c=|Q|+h$.
+Then $a+b+c=32+h$ and $2\le h\le15-a$.
+
+Let $r,s$ count the edges of $B,C$ outside the cliques on $P,Q$
+respectively. Each is either internal to $H$ or joins $H$ to one
+of its external neighbors. No edge can be repeated. Thus
+\begin{equation}\label{bill}
+ f(P)+f(Q)\le r+s\le \binom h2+h(15-a-h).
+\end{equation}
+Moreover the two neighborhoods outside $H$ are disjoint. Hence
+$d(P\cup H,H)+d(Q\cup H,H)\le15-a-h$ in the notation above.
+
+Here are the remaining small-support checks. Enumerate feasible
+cliques of sizes $a,b$ from the support diagram, retaining disjoint
+pairs and $h$-subsets of the second clique. The third support is
+then determined. The middle column counts triples after checking
+the first price. The next column also requires the third clique to be
+feasible when its size is at most fourteen. The last column requires
+both prices to fit the budget.
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\captionof{table}{Survivors after successive tests of two colors.}\vspace{3pt}\par\(\displaystyle
+\begin{array}{cc|r|r|r}
+ a&b&\text{first price}&\text{clique filter}&\text{both prices}\\\hline
+ 10&11&11\,260\,391&670\,073&0\\
+ 10&12&54\,442\,475&1\,906\,329&0\\
+ 11&10&4\,025\,008&188\,905&0\\
+ 11&11&303\,807\,683&1\,374\,818&0
+\end{array}
+\)\end{minipage}\par\smallskip\noindent
+In the second row with $h=2$ the two padded supports have equal
+size, so take the cheaper side first. Its price is at most one.
+For a fixed first support the program tests every permitted neighbor
+set, in increasing size. For a second support and overlap requested
+several times only the largest permitted budget need be tried. A
+single clique test can be shared among trials by dropping false
+alternatives and retaining both inputs of true conjunctions.
+This is safe since each trial only removes edges. The programs
+\texttt{mixed\_scan.cpp}, \texttt{mixed\_join.cpp} and
+\texttt{mixed\_verify.cpp} implement this calculation.
+
+The earlier two-ten check excludes $a=b=10$. For $a=12,b=10$,
+$|P|\le8$ already costs at least five against a budget of three.
+The remaining rows follow by substitution. The last two columns
+give lower bounds on the tail counts in $P,Q$ for the first four rows.
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\captionof{table}{Sizes, charge budgets and necessary tail counts.}\vspace{3pt}\par\(\displaystyle
+\begin{array}{cccc|cc|c|cc}
+ a&h&b&c&|P|&|Q|&\text{budget}& |P\cap T|& |Q\cap T|\\\hline
+ 10&4&13&13&9&9&10&3&3\\
+ 10&5&13&14&8&9&10&2&3\\
+ 11&3&12&12&9&9&6&2&2\\
+ 11&4&12&13&8&9&6&1&2\\
+ 12&2&11&11&9&9&3&-&-\\
+ 12&3&11&12&8&9&3&-&-
+\end{array}
+\)\end{minipage}\par\smallskip\noindent
+Indeed each graph uses at most $\binom92+10=46$ edges. Thus each
+needs at least nine core sites by Lemma~\ref{prices}. At most zero
+or two tail sites belong to $A$ for $a=10$ or $11$, respectively.
+For example, $P$ must contain at least $7-|A\cap T|-(c-9)$ tail sites.
+The first two rows each cost at least twelve. In the third, both
+costs must equal three, contradicting disjointness. Row four costs
+at least nine. In row five $A$ would be a feasible twelve-set in the
+complement of the two cheap nine-sets. Row six costs at least six.
+This exhausts the mixed case.
+
+Consequently four words at the full bank imply a feasible quartet
+on $R$. To encode, choose the first graph having no edge among
+the failed right contacts. This works by the seven-site condition
+and gives the same miss guarantee with or without any of the left
+contacts. The common full hit tree still suffices. Conversely, a
+protocol for a smaller inventory works on the full bank by reporting
+only the failures in the smaller inventory to its encoder, keeping
+its miss trees and using the common hit tree. Adding contacts only
+shrinks the miss region. This proves both implications.
+\end{proof}
+
+\begin{proposition}\label{rightrefine}
+For four words the three right-only triangle supports must use at
+least twenty different sites. If they all avoid contact 83 they
+must use at least twenty-one. At most one of them has size ten.
+At union size twenty at least one support has size at most eleven.
+In particular, the isolated support has size ten, eleven or twelve,
+and in the last case it must avoid 83.
+\end{proposition}
+
+\begin{proof}
+Write $x,y,z$ for the three sizes and $B,C,E$ for their edge
+counts. No site occurs in all three, so name the graph avoiding
+83 last. We have $B+x,C+y\ge35$ and $E+z\ge41$ by
+Lemma~\ref{prices} and the 24-edge bound. Put $s=x+y+z$.
+If the union has size at most nineteen, the repeated-membership
+inequality of Corollary~\ref{reduce} gives
+\[
+ 111-s\le B+C+E\le
+ \binom x2+\binom y2+\binom z2-\binom{s-19}2
+ =110-s-\sum_{\rm cyc}(x-10)(y-10),
+\]
+a contradiction. For union size twenty the last upper bound is
+$90-\sum_{\rm cyc}(x-10)(y-10)$. If all avoid 83 then all cost
+at least 30, with equality impossible on ten sites. This rules
+out equality in the upper bound.
+
+For the last assertion, suppose two supports $X,Y$ have size ten.
+They cannot coincide since $25+25>45$. For each of the 9579 possible
+supports, call an edge forced when removing it from the clique
+destroys feasibility. One need only test edges of a single minimum
+witness, since the other edges are avoided by that witness.
+Reject pairs with a common forced edge. Let $N_0$ consist of their
+intersection and its neighbors through forced edges. The third
+support avoids $N_0$.
+
+Enumerate isolated cliques $A$ disjoint from $X\cup Y$ by accepting
+paths of the support diagram with at most twelve high branches,
+setting skipped sites to zero. Shrinking to such a path only frees
+sites. Now put $Z_0=R\setminus(A\cup N_0)$ and $\delta=12-|A|$.
+For a third support of size $z\le |Z_0|$ the edge budget becomes
+\[
+ U(z)=90+\delta z-\delta(\delta+1)/2.
+\]
+This follows by subtracting $\binom{z-\delta}2$ from
+$2\binom{10}2+\binom z2$. Reject when
+$m(X)+m(Y)+m(Z_0)>U(|Z_0|)$ or when the available edges in $Z_0$
+fall short of $m(Z_0)$. A lower estimate of $m$ suffices.
+For $Z_0$ disallow forced edges of either other graph and edges
+joining $X$ to $Y$. The stages of the finite check give
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\captionof{table}{Testing the third graph on candidate triples.}\vspace{3pt}\par\(\displaystyle
+\begin{array}{lr}
+ \text{candidate triples before testing the third graph}&19\,090\\
+ \text{third graph feasible on its enlarged support}&359\\
+ \text{actual support choices passing the clique and cost filters}&447\\
+ \text{choices passing all three restricted costs}&0 .
+\end{array}
+\)\end{minipage}\par\smallskip\noindent
+For each survivor of the second stage test \emph{all} subsets
+$Z\subseteq Z_0$ of size at least ten meeting both supports.
+For each of the three graphs exclude edges joining the other two
+supports and edges forced in either of the two ten-site partners.
+The sum of their individual minimum costs must not exceed $U(|Z|)$.
+Throughout the last three stages a 45-edge cutoff is safe. Two
+cliques have size ten, and the largest remaining allowance
+$U(|Z_0|)-m(X)-m(Y)$ over the 19\,090 triples is 45.
+The first six programs with prefix \texttt{right\_} reproduce these stages.
+
+A final restriction applies at union size twenty. At least one
+support has at most eleven sites. Indeed, otherwise
+$B+C+E\ge24+24+30=78$ and the upper bound
+$90-\sum_{\rm cyc}(x-10)(y-10)$ is at most 78. Equality
+forces three twelve-sets $X,Y,Z$ with costs $24,24,30$ and
+$83\notin Z$. Every available edge slot is used. Each private
+vertex must therefore be joined to the other eleven vertices of
+its support. Three private vertices already require $66-36=30$
+edges and four require $66-28=38$. Thus $X,Y$ have at most two
+private vertices apiece and $Z$ at most three.
+
+For completeness, the short enumeration in \texttt{right\_twenty.cpp}
+uses the following procedure. Enumerate the 15\,885 choices of $X$
+and 3932 choices of $Z$ from the cost diagram. Put $i=|X\cap Z|$
+and $F=R\setminus(X\cup Z)$. Exactly $i-4$ vertices are private to
+$Y$, so $4\le i\le6$. The complement of the triangle union contains
+$A$, hence is a feasible twelve-set. Requiring feasibility of $F$
+leaves $3\,436\,078$ pairs. Choose the $i-4$ private sites of $Y$
+in $F$ so its remaining twelve sites form a feasible clique.
+There are $2\,304\,472$ choices across all pairs. Complete $Y$ from
+$X\mathbin{\triangle} Z$ by omitting $8-i$ sites there, at most
+two in $X$ and at most three in $Z$. With $X$ preceding $Y$ in
+mask order, no completion has $m(Y)=24$. Interchanging the two
+24-edge colors justifies the order restriction.
+
+\end{proof}
+
+\subsection*{A second price for pairs in a window}
+
+Set $K=[81,104]$ and $H=[105,112]$, so 105 changes sides
+relative to $J,T$ above. For a right-only triangle let $u$ be the
+size of the union and $c$ the number of its sites in $K$. Call
+the three graphs colors. We may enlarge the isolated graph to the
+clique on the complement of the union in $R$ for impossibility tests.
+
+\begin{windowbound}
+A triangle in a right-only solution requires at least 21 sites.
+Consequently a four-report protocol requires at least 31 right
+contacts. At union size 21 every color uses at least nine sites of
+$K$, and $c$ is 14 or 15. The union contains 83 and every support has size
+at least eleven.
+At union size 22 the complement in $R$ is a feasible ten-set and
+$c$ is again 14 or 15. At most one color then uses fewer than nine
+sites of $K$. If there is such a color, one of its partners uses
+edge $\{81,83\}$ or $\{82,83\}$. The union contains 83.
+If all three colors have at least nine sites of $K$, all three
+supports have size at least eleven.
+\end{windowbound}
+
+\begin{proof}
+For a color $i$ let $S_i$ be its support and $F_i$ its edges.
+Let $E_i$ comprise all pairs in $S_i$ except those joining
+$S_i\cap S_j$ to $S_i\cap S_k$, for the other colors $j,k$.
+For a set of colors $B$ put $E_B=\bigcup_{i\in B}E_i$.
+The $F_i\subseteq E_i$ are pairwise disjoint. For a site set
+$V$ write $b_V(B)=|E_B\cap\binom V2|$. Put
+$s_i=|S_i\cap V|$ and $d_i=|S_j\cap S_k\cap V|$, with $j,k$
+always the two indices other than $i$. Then
+\[
+ b_V(B)=\sum_{i\in B}\left[\binom{s_i}2-d_jd_k\right]
+   -\sum_{i:\,\{j,k\}\subseteq B}\binom{d_i}2 .
+\]
+The first sum discards forbidden joins. The second removes duplicates
+within shared parts. No site has three memberships.
+
+Suppose $m_i\le |F_i|$ and $w_i\le |F_i|+|F_i\cap\binom K2|$.
+For $D\subseteq B$ and $K\subseteq V\subseteq R$ we have
+\begin{equation}\label{doubleprice}
+ 2\sum_{i\in D}m_i+\sum_{i\in B\setminus D}w_i
+ \ \le\ b_R(B)+b_V(B)+b_R(D)-b_V(D).
+\end{equation}
+Charge every selected pair once. Charge it again for colors in
+$D$, or for a pair in $K$ in another color. Inside $V$ the
+second charge costs at most $b_V(B)$, and outside $V$ it costs
+at most $b_R(D)-b_V(D)$. For $V=K$ the bound is sharp for
+arbitrary eligibility lists before imposing tree and support
+requirements. Assign each pair of $E_B$ to one eligible color,
+preferring colors in $D$. Every available charge is collected
+when the prices are the actual counts. We also use
+$\sum_{i\in D}m_i\le b_V(B)+b_R(D)-b_V(D)$ by counting each
+pair of these colors once.
+
+\paragraph{Local calculations.}
+A feasible right graph supported on at most eight sites of $K$
+and any sites of $H$ costs at least 51 edges. At cost 51 it uses
+at least twelve sites. Its cost plus its number of edges inside
+$K$ is at least 61 if it uses at most five sites of $H$, and at
+least 54 if it uses at most six. Forbidding both $\{81,83\}$ and
+$\{82,83\}$ costs at least 30 edges, or at least 36 on ten sites.
+With at most nine sites of $K$ the ordinary and doubled prices
+are at least 25 and 33 respectively, or 31 and 38 if 83 is
+forbidden. We use the doubled bounds for supports of size at most
+fourteen.
+
+These numbers use the rectangle circuit of Theorem~\ref{trade}.
+A right-edge leaf has value infinity unless both endpoints are
+selected. Otherwise it costs one, or two in the doubled calculation
+if both ends are in $K$. All other edge leaves have infinite cost.
+Take a minimum at a disjunction and add at a conjunction. Costs
+add since the two rectangles have disjoint labels. Use the same
+inside and outside pruning as above, retaining ordinary costs
+through 46 on arbitrary masks, through 52 for at most eight
+selections in $K$, and doubled costs through 62 on supports of
+size at most fourteen. We can replace a value above a cutoff by
+one more than that cutoff as a lower bound. The ordered diagrams
+charge a high branch for each selected site subject to a size
+bound. A skipped variable can be set to zero when minimizing size.
+For fixed tail mask and core allowance take the minimum over nodes
+reached at the window boundary within that allowance, following
+the prescribed tail choices thereafter. There are $13\,550$
+accepting paths at price 51 in the eight-site calculation.
+The two-edge prohibition sets two leaf values to infinity.
+For the ten-site bound repeat it on each feasible ten-set.
+
+There are 9579 feasible ten-sets and $504\,721$ feasible
+eleven-sets. Every eleven-set has at least nine sites of $K$,
+and a cost-24 eleven-set lies entirely in $K$. The 9074 ten-sets
+meeting $H$ use only 105 there, with 104 and 105 adjacent to every
+other vertex in every feasible graph. All cost-25 ten-sets are
+of this kind. For an eleven-set with two sites in $H$, if neither is
+105 then both are adjacent to the entire core in every solution
+($82\,145$ sets). For a tail $\{105,t\}$ with $t>106$ this holds
+for 105 ($54\,444$ sets). These facts follow by the forced-edge
+test above with cutoffs 45 and 55, the full clique sizes. A universal
+vertex is private since the support meets both partners. A tail
+vertex adjacent to the entire core cannot belong to a partner
+if the other partner meets that core.
+
+\paragraph{Short cores.}
+Write $x,y,z$ for support sizes and $a,b,e$ for edge counts.
+For $u=20$ the bound of Proposition~\ref{rightrefine} is at most
+89, since at most one size is ten. Each cost is at most 41,
+so every color uses at least nine sites of $K$.
+
+For $u=21$ suppose the last color uses at most eight sites of
+$K$. Then $e\ge51$, $z\ge12$ by the small-support tables, and
+we can take $x\ge10$, $y\ge11$. Substitution in $b_R$ gives
+\[
+ a+b+e\le100-(x-10)-(x-10)(y-11)
+                   -(x-10)(z-11)-(y-11)(z-11).
+\]
+For $x\ge11$ this is at most 98, below $24+24+51$.
+Hence $x=10$, and $25+24+51=100$ forces $y=11$, equality
+throughout, and all eligible pairs occupied. The isolated
+eleven-set uses at most two tail sites, so at least six tail sites
+are in the union. The first color uses only 105 in the tail,
+privately, and the second uses none. The last color therefore has
+$t\ge5$ tail vertices, all private. Every incident pair in its
+support is used. For $h$ edges inside $K$ this gives
+\[
+ t(2z-t-1)+2h\le102 .
+\]
+At $t=5$ we get $z\le13$ and $h\le6$, contrary to $51+h\ge61$.
+At $t=6$ we get $z=12$ and $h=0$, contrary to $51+h\ge54$.
+Larger $t\le8$ are impossible.
+
+For $u=22$ a color with at most eight core sites has
+$12\le z\le16$. Put $(i,j,k)=(x-10,y-10,z-10)$ with $j\ge1$.
+The budget is $107+2(i+j+k)-ij-jk-ki$. For $i\ge1$ it
+is at most 110 by expanding about $(1,1,1)$. For $i=0$ it is
+at most $109+k\le115$. Two costs of 51 exceed either
+budget with the third cost at least 24. If both partners avoid
+the two designated edges they cost at least 30 apiece. For
+$i\ge1$ we need at least 111 edges. For $i=0$ the ten-set
+costs at least 36 by the two-edge prohibition, giving at least
+117 edges. Both are impossible. The ten-site complement uses
+nine or ten sites of $K$, giving the claimed values of $c$.
+
+\paragraph{Enumerating counts before positions.}
+At $u=20,21$, the three core sizes sum to at least 27 and at
+most $2c$. Hence $c\ge14$. At $u=21$ the eleven-site complement
+gives $c\le15$. At $u=20$ the twelve-site complement requires at
+least six sites through 105, giving $c\le19$. For fixed $u,c$,
+enumerate all six nonnegative counts of core sites private to a
+color or shared by a pair, summing to $c$. Independently choose
+three subsets of the eight tail sites with union size $u-c$ and
+no triple intersection, ordered by size and then mask. Record
+the subset of colors omitting 83. It is nonempty. Check support
+sizes, intersections, the private-site tests above and the
+ordinary and doubled prices for the given tails and core sizes,
+forbidding 83 in the specified colors. For other colors allowing
+83 is a relaxation. Use the bounds for every subset of colors,
+including \eqref{doubleprice} with $V$ obtained by adjoining any
+subset of the occupied tail to $K$. Beyond a diagram's size
+range use only the universal prices. At $u=21,c=14$ no row
+omitting 83 in all three colors survives. For $c=15$
+use the support enumeration below with all colors omitting 83.
+There are $215\,190$ choices of isolated eleven-set containing 83
+and two tail sites before checking the rows. The budget is at
+most 100, so no color can cost more than 40. There are 6338 trials
+of a third core after the preliminary joins in
+\texttt{window\_absent.cpp}. None passes the price and size tests.
+Thus in either case the union contains 83.
+
+\paragraph{Eliminating twenty.}
+For $c=14$ the surviving rows have three nine-site cores, with
+exactly one private site in their union, and at least one
+eleven-set with two tail sites. Start with such an eleven-set.
+If it contains the private core site split its remaining core
+four and four between the two partners. Otherwise split its core
+four and five, giving five to the partner without the private
+site. Select the other five core sites outside this support.
+When the private site is among them choose it in all five ways.
+The sites left over must form a feasible twelve-set with the
+unoccupied tail. Check forced joins, price bounds and membership
+at 83.
+
+For $15\le c\le19$ start instead with the twelve-set complement
+$A$ and put $W=R\setminus A$. We must have
+$2m(W)+m(W\setminus\{v\})\le89$ for each $v\in W$, since at
+least one color omits $v$. Also $W$ contains 83 and at least
+one of 81 and 82. Indeed some color costs less than 30 and
+therefore uses a designated edge. Branch on the subset of colors
+of actual cost below 30. If two are in this subset, they use
+different designated edges and the third avoids 81, 82 and 83.
+Triple membership excludes 83, and the edge joining rule
+excludes 81 and 82. Enforce the price bounds for each branch,
+including after enlarging a single support to its allowed sites
+to obtain a quick lower bound.
+
+For each row list the possible supports with the given core
+size, membership at 83 and tail. Choose two supports $X,Y$ with
+the prescribed intersection. The third must contain the rest of
+$W$ and avoid $X\cap Y$. Complete it in all ways from
+$X\setminus Y$ and $Y\setminus X$ with the prescribed shared
+counts. No forced neighbor of an intersection vertex can occur
+in this completion. Discard a repeated forced edge and apply
+the ordinary and doubled bounds to the actual masks.
+
+For each remaining triple test each color with all its eligible
+pairs available. Use the Boolean rectangle circuit with branches
+of total price above 41 pruned by the inside and outside lower
+bounds. This preserves every solution of price at most 41.
+Finally prohibit edges forced in a ten- or eleven-site partner
+and sum the three restricted minimum costs. The sum must fit in
+$b_R$ for all colors together. The following counts are records
+in the supplied enumeration and can include duplicates.
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\captionof{table}{Record counts before and after tree and restricted cost tests.}\vspace{3pt}\par\(\displaystyle
+\begin{array}{r|rrr}
+ c&\text{before tree tests}&\text{after three tests}&
+ \text{after restricted costs}\\ \hline
+ 14&2\,748&0&0\\
+ 15&0&0&0\\
+ 16&161\,329&0&0\\
+ 17&7\,010\,900&8&0\\
+ 18&14\,863\,957&0&0\\
+ 19&0&0&0
+\end{array}
+\)\end{minipage}\par\smallskip\noindent
+The programs with prefix \texttt{window\_} and driver
+\texttt{reproduce62.sh} implement these loops. Since an isolated
+support needs ten more sites, at least 31 right sites are
+necessary, including after the projection from the mixed problem.
+
+\paragraph{An additional split at twenty-two.}
+Now take $u=22$ and suppose all three cores have size at least nine.
+A ten-site color $X$ entirely in $K$ shares at least $10+9-15=4$
+sites with each partner. Hence it has at most $45-4^2=29$
+eligible pairs, but the minimum cost for a ten-set in $K$ is 34
+by the same forced-edge table. If $X$ meets the tail, it uses
+104 and 105 privately. The isolated ten-set cannot contain 105,
+so it lies in $K$ and $c=14$. Again $X$ shares at least
+$9+9-14=4$ sites with each partner. These two fours exhaust its
+remaining eight sites. Since it costs at most 29, it contains 83.
+The partners $Y,Z$ share the other five core sites and each has
+exactly nine sites in $K$.
+
+This leaves a short enumeration independent of the larger join.
+Choose $X$ at price at most 29 with 105, and a disjoint isolated
+ten-set. Split the eight sites into two fours, putting 83 on
+the first side. Reject forced edges across the split. Assign each
+of sites 106 through 112 to the first partner, the second or both.
+Each partner uses at least two of these sites by
+Proposition~\ref{rightrefine}. For tail counts $s,t$ the total
+capacity is $111-(s-3)(t-3)\le115$ on $2\le s,t\le7$.
+Each graph costs at least 25 by the nine-site price. Hence each
+partner costs at most 65. For a doubled price on $X$ use twice
+its ordinary minimum less nine, since at most nine pairs meet its
+tail. The three colors have total core capacity
+$3\binom92-\binom{13}2=30$.
+
+For all tree screens here, a color $i$ can use at most
+\[
+ \min_{B\ni i}\left\{ b_R(B)-\sum_{j\in B\setminus\{i\}} m_j\right\}.
+\]
+Test a partner of smaller bound first. Round this cutoff upwards
+to the next available threshold and use the full bound for the
+other partner. The programs \texttt{window\_tencase.cpp} and
+\texttt{window\_screenten.cpp} give $13\,776$ ordered pairs,
+$104\,779$ splits after the forced-edge check and
+$226\,008\,303$ tail assignments. The ordinary total and single
+bounds leave $18\,435\,780$ records. The doubled bound leaves
+$10\,993\,602$. None passes both partner tests.
+
+\paragraph{Omission of 83 at twenty-two.}
+A short core is impossible by the two-edge condition.
+All colors cost at least 30. Since the support sizes are at least
+eleven, total capacity is at most 110, so every color costs
+at most 50. For $c=14$ the ten-site complement lies entirely
+in $K$ and contains 83. There are 157 such complements.
+The join leaves $414\,914$ records. With cutoff 52 the first
+restricted tree test leaves 5904 and the second leaves none.
+
+For $c=15$ the complement contains 83, 104, 105 and seven other
+core sites. In these price calculations also omit 104. There are 8960 possible
+complements. Using ordinary lower prices capped at 47 leaves
+$465\,554\,382$ records. Apply the individual
+bound above with cutoffs 33, 36, 41 and 52 for the first color
+and 52 thereafter. For the final forty complements in increasing
+mask order (bit zero denotes 81), sites $100$ through $105$
+are absent from all three colors. They may be excluded from
+the circuit before applying these same tests. No record
+passes all three. Thus 83 is necessary also at union size 22.
+
+\paragraph{Releasing a site at twenty-one.}
+Finally take $u=21$ and suppose $X$ has size ten. If $X$ lies
+in $K$, the preceding four-by-four argument still rules it out.
+Otherwise 104 and 105 are private to $X$. It must meet each partner
+in at least $9+9-15=3$ core sites. It costs at most $45-3^2=36$,
+so it contains 83. Indeed a ten-set meeting the tail but avoiding
+83 costs at least 40 by the table of ten-sets.
+
+For $c=14$ the eleven-site complement has one tail site $v$.
+Of the feasible eleven-sets, exactly 1225 have one tail site
+and omit 83, 104 and 105. In each the ten core sites alone
+form a feasible clique (\texttt{window\_release.py}).
+Use this clique as the isolated graph. For an edge $\{a,b\}$
+of a partner, add the edge $\{a,v\}$ to that same partner.
+Its miss region can only shrink. A triple of representatives
+using the new edge still covers at least five sites, since it
+loses at most $b$ and gains the fresh site $v$. This gives a
+22-site triangle with a ten-site member and no short core,
+already excluded.
+
+For $c=15$ the eleven-set complement has two tail sites.
+Among the feasible sets avoiding 83, 104 and 105 there are
+7130 with tail $\{106,107\}$ and $10\,414$ with tail
+$\{107,108\}$, with no other tail of size two.
+For each choice of $X$ and complement, choose disjoint parts
+of the eight sites of $X$ other than 104 and 105 to be shared with
+the two partners. Each part has size three through five. Skip
+a split with a forced edge crossing the parts or with insufficient
+capacity for $X$. There are six remaining core sites. Each may
+belong to either partner or both, subject to the nine-site
+minimum. Distribute the five remaining tails in the same way.
+For preliminary lower prices, give either partner all remaining
+sites outside $X$ and the complement. The total capacity for
+partner sizes $y,z$ is $100-(y-11)(z-11)$ and both are at least
+eleven. As $X$ costs at least 25 and every other member at least
+24, cutoff 52 is safe. The ordinary tests leave $192\,886\,080$ records. The doubled tests leave
+$129\,930\,042$ records. None survives the two restricted
+partner tests (\texttt{window\_ten21.cpp} and
+\texttt{window\_screen21.cpp}).
+
+\end{proof}
+
+\paragraph{Locating the construction in the finite search.}
+It suffices to consider the following complements of the three
+triangle supports. The second column is the number of sites of
+the triangle union in $K$. The third lists the sites of the
+\emph{complement} in $H$.
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\captionof{table}{Reduced complement index by triangle size and window occupancy.}\vspace{3pt}\par\(\displaystyle
+\begin{array}{rrcr}
+u&c&\text{tail of complement}&\text{complements}\\\hline
+21&14&\{105\}&13\,956\\
+21&15&\{105,106\}&108\,962\\
+21&15&\{106,107\}&7130\\
+21&15&\{107,108\}&10\,414\\
+22&14&\varnothing&348\\
+22&15&\{105\}&114
+\end{array}
+\)\end{minipage}\par\smallskip\noindent
+Indeed, when $u=21$ we may discard every eleven-site complement
+with a feasible ten-site subset. Use that subset as the new
+isolated clique and release the remaining site as above.
+This applies to any of the three colors and also to a released
+core site. We obtain a solution with $u=22$. To reproduce the
+table, take the lists of feasible cliques of sizes eleven and
+ten, omit those containing 83 and enforce $c\in\{14,15\}$.
+Drop an eleven-set if any single deletion appears on the ten-set
+list. This removes $3844$ and $798$ sets for $c=14$ and $15$,
+respectively. Grouping the remainder by tail gives the table
+(\texttt{window\_remaining.py}). Conversely a compatible triangle
+with any listed complement suffices by the graph criterion.
+There are $140\,924$ complements in this reduced index.
+For existence, a single one suffices. In the construction of
+Theorem~\ref{bits} the complement is $I$, with mask
+$\sum_{i\in I}2^{i-81}=12\,255\,472$. It lies in the row
+$(u,c)=(22,14)$. The pairwise shared sets in the window
+have sizes $4,5,4$. The single private window site is 103.
+The two lists of size 11 share 81 through 84, splitting
+$(81,83)$ and $(82,83)$ between them. All eight tail sites
+are private. The construction proves feasibility directly and
+does not classify every other complement.
+
+\subsection*{A 29-contact design}
+
+\begin{theorem}\label{cheapbank}
+In the 41-contact inventory, five group promises in the sense of
+Corollary~5 require at least 29 installed contacts. This bound is
+attained by exactly $109\,703\,126$ subinventories. Together with
+larger banks this gives $1\,541\,760\,683$ distinct subinventories
+for which the unrestricted minimum is five.
+\end{theorem}
+
+\begin{proof}
+Use the three left triples as before and two disjoint right sets
+\[
+ U=[85,90]\cup[98,101],\qquad
+ V=[81,83]\cup[92,96]\cup[104,105].
+\]
+Install exactly these 29 contacts. The two large groups can each
+tolerate one failure. Each miss tree has
+$6329-\binom{10}2=6284$ labels and depth at most thirteen
+(\texttt{ThinTrees.lean}). Report a large group with at most one
+failure, or a live triple. Blocking all five requires seven failures.
+The full hit tree still suffices. This gives a fourteen-reading
+implementation, also with arbitrary extra contacts installed,
+by ignoring the extra failure flags and reusing the miss trees.
+
+For a subinventory repeat the forbidden-set argument on its own
+contacts. Alternatively lift those same forbidden families to the
+full bank. They cover the failures there by restriction, and their
+miss regions do not change since all forbidden sets are supported
+on the subinventory. The mixed-case exclusion permits deleting
+all left edges. No new right vertex is needed for the resulting
+four graphs. In particular, enlargement of a clique in an
+impossibility check does not require enlarging the final graphs.
+Their isolated support needs ten right sites and their other three
+supports need at least 21 more by the window bound.
+Thus at most thirty right contacts exclude even unrestricted
+four-word protocols. The construction leaves twelve optional right
+contacts, of which up to ten may be added under this bound. This gives
+$\sum_{j=0}^{10}\binom{12}j=4083$ inventories.
+
+It remains to prove contact optimality for the five group promises.
+A group promising zero failures needs at least three contacts.
+With two, the miss region still includes the full 110-site problem
+with emptiness. Even without emptiness the packing recurrence
+loses two labels there (\texttt{packing.cpp}). A group promising at most one failure needs
+at least ten contacts by the support bound in Theorem~\ref{bits}.
+Call the two types single and double according to the number of
+failures needed to violate the promise. We may take every group
+inside the inventory, since removing uninstalled sites preserves
+the promise under failures of installed contacts.
+
+Suppose at most 29 contacts are installed and let $k$ count the
+double groups. A blocking set meets every single group and takes
+at least two sites from each double group. For $k\le1$ six failures
+suffice. For $k=2$ the five groups have at least 29 memberships.
+A repeated site saves one failure from the nominal seven. Thus
+the groups must be disjoint, with three triples and two ten-sets.
+
+We rule out $k\ge3$. Three double groups can be blocked with four
+failures if their memberships give at least two repetitions. A
+triple membership gives two savings at once. Otherwise use two
+distinct repeated sites, which cannot overshoot any demand of two.
+If there are fewer than two repetitions, the three groups cover
+all 29 sites with exactly one repeated site. For $k=3$ use this
+site, then a different site in a single group. That site also meets
+a double group with residual demand. This saves two failures from
+eight. Either way six failures suffice.
+
+For $k=4$ or $5$ two double groups $X,Y$ share at least two
+sites. Otherwise even four have union size at least
+$40-\binom42=34$. For $k=5$ block $X,Y$ with two failures.
+If the three remaining groups require more than four failures on
+their own, they cover all 29 sites with exactly one repeated site.
+Choose the two failures in $X\cap Y$ so that at least one differs
+from that repeated site. Use the repeated site as well. These
+choices already supply at least three of the six memberships
+needed by the remaining groups. At most three further failures
+are needed.
+
+For $k=4$ let $Z,W$ be the other double groups. It suffices to block
+all four with five failures. If $Z,W$ intersect, use two failures
+on $X,Y$ and three on $Z,W$. If $X\cap Y$ meets $Z$ or $W$,
+include such a site in the two failures on $X,Y$ and finish with
+at most three more.
+
+We may therefore take $Z,W$ disjoint and $X\cap Y$ outside both.
+Each of $X,Y$ meets at least one of $Z,W$, since otherwise three
+groups would be disjoint. If they can meet different groups,
+take one site in each of these two intersections and one in
+$X\cap Y$. Two more failures suffice. Otherwise, say $W$ is
+disjoint from all three others. Then $X,Y,Z$ lie on at most
+nineteen sites. Every pair intersects. If there is a triple
+membership take it, take a second point common to $X,Y$ and
+finish $Z$ if necessary. Without a triple membership take one
+point of each pairwise intersection. In either case at most three
+failures suffice, leaving two for $W$.
+
+Consequently every minimum inventory consists of two disjoint
+feasible ten-sets and nine further contacts. The converse follows
+by splitting the nine into triples. Both ten-sets must lie in $J$.
+Of the $9579$ ten-sets, the $13\,824$ unordered disjoint pairs
+have $4496$ distinct unions. Let $H_j$ count $j$-subsets of $J$
+containing at least one such union. Start with these unions,
+adjoin one core site in every possible way and remove duplicate
+sets after each step (\texttt{layouts29.py}). This gives
+\[
+ (H_{20},\ldots,H_{25})=(4496,3347,1169,215,22,1).
+\]
+Counting inventories, without distinguishing encoders or partitions,
+now gives
+\[
+ \sum_{j=20}^{25} H_j\binom{16}{29-j}=109\,703\,126.
+\]
+For a larger bank containing a qualifying pair, choose any nine
+additional contacts for the triples. The unrestricted lower bound
+still applies if there are at most thirty right sites. Counting
+these banks, including the minimum ones, gives
+\[
+ \sum_{j=20}^{25} H_j
+ \sum_{\substack{0\le i\le7,\,0\le l\le9\\ j+i\le30,\,29\le j+i+l}}
+ \binom7i\binom9l =322\,853\,138.
+\]
+Here $i$ counts the tail contacts and $l$ the left contacts.
+We can count a larger family without enumerating encoders.
+For each right inventory $U$ let $r(U)$ be the least total
+size of two disjoint feasible subsets of $U$, each of size ten
+or eleven, or infinity if none exist. Count only $|U|\le30$,
+or $|U|=31$ with $83\notin U$. In the latter case four messages
+would require a 21-site triangle containing 83, also impossible.
+If $l$ left sites are installed and $|U|+l\ge r(U)+9$, the
+two groups can each allow one failure. Divide any nine of the
+remaining contacts into three triples. At most six failures
+cannot block all five promises. Their miss regions have the
+same tree guarantees as before.
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\captionof{table}{Disjoint pairs and the inventories they certify.}\vspace{3pt}\par\(\displaystyle
+\begin{array}{r|rr}
+ r & \text{disjoint pairs of total size }r &
+          \text{inventories with minimum pair size }r\\ \hline
+20&13\,824&322\,853\,138\\
+21&3\,866\,950&1\,029\,741\,463\\
+22&119\,435\,721&189\,166\,082
+\end{array}
+\)\end{minipage}\par\smallskip\noindent
+For each total size mark the pair unions on the 32-dimensional
+Boolean cube. In each coordinate pass a mark from the zero side to
+the one side at matching other coordinates. After any number of
+passes the marked sets are precisely the unions with any subset of
+processed coordinates added. Thus the least marked index at $U$
+after 32 passes is $r(U)$. For each qualifying $U$ add
+$\sum_{0\le l\le9,\ l\ge r(U)+9-|U|}\binom9l$ to that row
+(\texttt{window\_banks.cpp}). Each inventory is counted only once.
+The total is $1\,541\,760\,683$. This family need not exhaust all
+banks of minimum five.
+
+For a concrete case install $[81,112]\setminus\{83\}$. Take
+\[
+ \{86,87,88,92,99,100,101,102,103,104\},\qquad
+ \{81,82,84,85,89,90,91,93,95,96,97\}
+\]
+as the two large groups. Split the first nine remaining contacts
+in order into triples. Contact 112 is available to the initial
+gate but carries no report promise. The count and the lower
+bound together fix the minimum at five for this bank, even
+if any subset of the nine left contacts is added.
+
+
+\end{proof}
+
+Returning to the 29-contact installation, fail $1,5,81,82,85,86$. Both right promises
+fail and the third left triple remains live. The supports
+$\{14,106\}$ and $\{14,92,106\}$ have identical extremes but
+opposite initial responses. The same report handles both.
+The smaller design removes twelve first-gate contacts. This is
+a wiring count, without a claim about speed, area or power.
+
+
+
+
+\subsection*{Separating group reports from general reports}
+
+We can save four further contacts by changing the meaning of a report.
+A local diagnostic rule need only certify that certain pairs did not
+fail together. The following test tells us when moving pairs from one
+report to another preserves coverage. As with the rainbow subgraph
+formulation, the vertex count is a classical objective. Here the point
+is its interaction with the five different ordered search trees.
+
+\begin{lemma}\label{move}
+Let $r$ primary reports have disjoint site sets $X_i$. Each has a
+nonempty list of forbidden pairs inside its set. There are $s$ other
+reports, each with a nonempty list of forbidden singletons on its
+own private sites, disjoint from each other list of singletons and from every $X_i$. It may also list
+forbidden pairs inside any of the $X_i$. A report is available if
+the failures contain none of its listed sets.
+
+Every pattern of at most $2r+s-1$ failures admits a report if and
+only if the following test holds separately in every $X_i$. Choose
+one primary pair there and one pair from each of any $k$ distinct
+other reports listing pairs there. Their union must have size at
+least $k+2$.
+\end{lemma}
+
+\begin{proof}
+If a local choice uses at most $k+1$ sites, choose a forbidden pair
+for each remaining primary and a private singleton for each of the
+$s-k$ other remaining reports. Their union has size at most
+$k+1+2(r-1)+s-k=2r+s-1$ and blocks all reports.
+Conversely, select one witness for each blocked report when all are
+blocked. Charge each pair to its unique $X_i$. If $k_i$ secondary
+pairs are charged there, the failures use at least
+$\sum_i(2+k_i)+(s-\sum_i k_i)=2r+s$ sites.
+\end{proof}
+
+\begin{theorem}\label{patchbank}
+A 25-contact bank has unrestricted minimum alphabet five at fourteen
+readings. Hence permitting arbitrary reports saves at least four
+contacts over the minimum possible with five group promises.
+\end{theorem}
+\begin{proof}
+Install sites 1 through 5 and the sets
+\[
+\begin{split}
+ X&=\{87,88,90,91,92,98,99,100,102,103\},\\
+ Y&=\{82,83,93,94,95,96,97,101,104,105\}.
+\end{split}
+\]
+Use $(a,b)$ for an unordered pair and $S*T$ for all
+pairs between two disjoint sets. The three secondary reports have
+private singleton lists $\{1\}$, $\{2,3\}$ and $\{4,5\}$, respectively.
+Their forbidden pairs are
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\captionof{table}{Secondary forbidden pairs for the 25-contact construction.}\vspace{3pt}\par\(\displaystyle
+\begin{array}{c|l|l}
+& X & Y\\\hline
+0&(87,102),(87,103),(88,98),(98,102)&
+  \{82,83\}*( [93,97]\cup\{101\})\\
+ &&{}\cup\,\{94,95,96\}*\{101\}\\
+ &&{}\cup\,\{(94,95),(94,97),(95,97)\}\\
+1&(92,99)&(93,96)\\
+2&(92,100),(99,100)&\varnothing
+\end{array}
+\)\end{minipage}\par\smallskip\noindent
+Report 3 lists all remaining pairs in $X$ except $(100,102)$.
+Report 4 lists all remaining pairs in $Y$ except $(93,101)$.
+They have no forbidden singletons.
+
+To apply Lemma~\ref{move}, a single secondary pair and the primary
+pair are distinct, hence cost at least three sites. In $X$, the
+endpoints used by report 0 are disjoint from those used by reports
+1 and 2. Two secondary pairs from 1 and 2 span the triple
+$\{92,99,100\}$, none of whose pairs is primary. This proves the
+test for two secondary pairs. Three cost at least five sites even
+before counting the primary pair. In $Y$, to use only three sites
+with two secondary pairs one would need to complete a triangle
+through $(93,96)$ and a report-0 edge. The third vertex could only
+be 82, 83 or 101. At 82 and 83 both incident edges are in report 0.
+At 101 the edge $(93,101)$ is absent. No primary completion exists.
+Thus all reports together cannot be blocked by six failures.
+
+After a miss, remove each label meeting a listed singleton or equal
+to a listed pair. Including emptiness, the remaining counts are
+$6195,6104,6104,6292,6304$. The five explicit trees in
+\texttt{patch25.json} separate these regions in thirteen scans.
+On a hit the original tree applies by restriction. This proves
+sufficiency. The bank has only twenty right sites. The lower
+bound in the proof of Theorem~\ref{cheapbank} rules out four reports.
+\end{proof}
+
+For example, failures $1,2,87,88,82,83$ leave only report 2.
+The active sets $\{14,106\}$ and $\{14,92,106\}$ give opposite
+initial bits. The controller returns $14,106$ in fourteen and
+thirteen readings, respectively. This construction removes sixteen
+initial contacts from the original design. It does not establish
+the minimum wiring for unrestricted reports.
+
+
+\begin{proposition}\label{transferprice}
+In Lemma~\ref{move}, impose two disjoint primary ten-sets in the
+right bank and three secondary reports with private singleton
+lists on the left. Require a report's reader to work for all failures
+allowed by its lists. At fourteen readings the minimum installation
+in this class is 25.
+\end{proposition}
+
+\begin{proof}
+The construction above is in the class. An installation of size
+at most 24 would have at most four singleton sites. Giving an
+additional private singleton to one report if necessary, we may
+take the list sizes to be $1,1,2$. Indeed these nonempty lists are
+pairwise disjoint, and enlarging a singleton list preserves the
+local test and only shrinks its miss region. The full hit tree
+applies throughout.
+
+After deleting the guaranteed live sites of a report, its miss region
+is exactly the compressed triangle with emptiness minus the listed
+pairs. To see the reverse inclusion, activate just the specified
+endpoints and fail those of them that are installed. This needs
+at most two failures and violates no obstruction. The order
+compression leaves the rightmost 32 sites at the same distances
+from the right end. The five tree tests therefore have respective
+lengths $112,112,111,111,110$.
+
+Here are the details of the finite lower bound.
+The two primary ten-sets form one of the $13\,824$ unordered
+pairs in Theorem~\ref{cheapbank}. No edge can occur on two
+lists. A shared primary and secondary pair would violate the local
+test for $k=1$. If two secondary lists shared a pair, taking it and
+a primary pair incident to it would violate the test for $k=2$.
+Such a primary pair exists since each of the ten vertices must be
+used, by the support bound. There are therefore only 90 edge slots.
+The minimum total cost of the two primary cliques over the disjoint
+pairs is 61, counting required deletions. This is the sum of the
+individual minima minimized over pairs. Even allowing all 32 right
+sites, length 111 costs at least eight deletions and length 110 at
+least two. The latter follows already from the packing bound.
+Thus the two length-111 tests cost at most 19 each. We may now
+relax the problem by dropping the length-110 tree, retaining only
+its two-edge charge.
+
+Evaluate the same rectangle circuit at these lengths. Retain
+only gates whose inside cost plus outside cost meets the respective
+cap. For each support pair remove all edges forced by either
+primary clique from the secondary allowance. Let $m$ be the least
+remaining length-111 cost and $b$ be 88 minus the two primary
+minima. Reject if $2m>b$. For each edge of one minimum witness
+require that avoiding that edge still permits a cost at most
+$b-m$, since at least one of the two lists avoids it. The counts
+after circuit feasibility, the sum test and the avoidance test
+are respectively $5663$, $1871$ and $1082$.
+A pruned circuit may still accept solutions above its cap. This
+only weakens a necessary test.
+
+For each remaining pair use a separate Boolean variable per
+edge and report, and one per internal gate. Require the two primary roots and both length-111 roots.
+A true conjunction requires both children, a true disjunction at
+least one. Add binary clauses preventing repeated edges.
+Even this relaxation rejects every remaining pair. In particular,
+no further local constraints from Lemma~\ref{move} are needed.
+The files \texttt{transfer\_price.cpp}, \texttt{transfer\_batch.cpp}
+and \texttt{transfer\_sat.py} implement the calculation. The last
+uses reverse unit propagation to check the solver proofs.
+\end{proof}
+
+\section*{Verification record}
+\paragraph{Reproduction.}
+The accompanying files include the two certificate tables,
+\texttt{check\_proof.py} for Theorems~\ref{frontier} and~\ref{tolerate},
+\texttt{catalogue.py} for Proposition~\ref{catalog} and
+\texttt{replay57.py} for the log experiment. Run with Python 3.10
+or newer, assertions enabled. The catalogue and packing table also use C++17.
+Use a 64-bit GNU C++17 toolchain for the support calculation.
+The file \texttt{challenge.py} tests every six-failure pattern
+against the five report promises.
+The file \texttt{test\_advice.py} checks the reader on each budget,
+the 109-site witness and the shared-tree counterexample. Its
+\texttt{--all-words} option tests every six-subset rank round-trip. Run \texttt{test25.py} for the smaller installation. The lower bound in
+Proposition~\ref{transferprice} uses \texttt{transfer.sh} and the Python
+package \texttt{python-sat}.
+
+For the unrestricted four-word protocol use \texttt{two\_bits.py},
+\texttt{test4.py} and \texttt{extensions4.py}. The last check compares the
+printed formulas to the data. The script \texttt{verify4.py} regenerates
+the Lean graph and tree modules and checks the dependencies of
+\texttt{ExactFour.lean}. The smaller diagnostic result can thus be
+verified separately from the large inventory calculations.
+
+Run \texttt{reproduce61.sh} and \texttt{reproduce62.sh} for the
+additional right-bank calculations. The supplement includes the
+31-site example and its checks in \texttt{test31.py}.
+
+\paragraph{Formal scope.}
+Lean verifies the answer images, compression and deletion, the
+general depth and contact bounds, and the compact algorithm of
+Theorem~\ref{joint}, including address generation, stopping time,
+optimality, infeasibility and the physical query bound. It checks
+the extension recurrence, spare-cut argument, pivot criterion,
+dominant-gap arithmetic, forced-interval lemmas and the inventory
+and catalogue bounds. For Theorem~\ref{communication}, Lean checks
+the class geometry and counting for arbitrary switching, the
+fixed-inventory restriction, both lower bounds with extra readings,
+the base trees, scale lifts and padded code. It also checks the
+unconditional two-bit upper and lower bounds at fourteen readings,
+the first-available encoder and all four miss trees. It checks the
+forbidden-set characterization and, given the numerical support
+table, both directions of the four-graph criterion,
+the five-word upper bound, and the counting implication used in
+Corollary~\ref{reduce}. Lean also checks the shared-edge charge,
+the numerical deductions from explicit price and search premises,
+the two union inequalities and the protocol transfer for nested banks.
+For the window bound it checks the general charge inequality,
+its sharpness for arbitrary slot assignments, saturation,
+the capacity polynomial, the ten-site split arithmetic,
+the release of a fresh vertex,
+the short-core arithmetic and the bank-size implication given
+the finite exclusions. The finite exclusions themselves are
+external calculations.
+Lean checks the constructions on 31, 29 and 25 contacts, including
+the individual trees. For the example omitting 83 it derives
+exclusion of four reports from the stated clique and window tables.
+Given the additional omission calculation for 22 sites, Lean
+also locates 83 in a triangle edge outside the isolated support.
+The extension count of 5184, pair reassignment lemma, numerical
+support and price tables, enumeration, Boolean satisfiability checks and contact minimality
+argument are external to Lean.
+The circuit computations, general bit simulation and other block lifts use written
+proofs and separate programs. The runtime
+theorem concerns the specified abstract machine. Its dense schedule
+still costs about $3.87\cdot10^{17}$ steps at $a=28,h=8$, versus
+$2.56\cdot10^{21}$ with both maxima. The finite searches use bit
+sets and memoization. Compilers and physical hardware are outside
+the proof.
+
+\begin{thebibliography}{99}\small\raggedright
+\bibitem{bal} L. Baldassini, O. Johnson and M. Aldridge, \href{https://doi.org/10.1109/ISIT.2013.6620712}{The capacity of adaptive group testing}, IEEE ISIT (2013), 2676--2680.
+\bibitem{ahm} B. Ahmadi and O. Simeone, \href{https://doi.org/10.1109/ISIT.2011.6034115}{Robust coding for lossy computing with receiver-side observation costs}, IEEE ISIT (2011), 2939--2943.
+\bibitem{zhaISIT} R.-Z. Zhang and X. Guang, \href{https://doi.org/10.1109/ISIT54713.2023.10206553}{Zero-error distributed function compression}, IEEE ISIT (2023), 874--879.
+\bibitem{herain} Z. He, P. Frankl, E. Gy\H{o}ri, Z. Lv, N. Salia, C. Tompkins, K. Varga and X. Zhu, \href{https://doi.org/10.37236/11676}{Extremal results for graphs avoiding a rainbow subgraph}, Electron. J. Combin. 31 (2024), P1.28.
+\bibitem{ahmatch} R. Aharoni, J. Briggs, M. Cho and J. Kim, \href{https://doi.org/10.37236/9448}{Cooperative conditions for the existence of rainbow matchings}, Electron. J. Combin. 29 (2022), P1.23.
+\bibitem{frankl} P. Frankl, \href{https://arxiv.org/abs/2203.07768}{Graphs without rainbow triangles}, arXiv:2203.07768 (2022).
+\bibitem{multi} M. Nasz\'odi and A. Polyanskii, \href{https://doi.org/10.1016/j.ejc.2017.08.001}{Approximating set multi-covers}, European J. Combin. 67 (2018), 174--180.
+\bibitem{basu} S. Basu, D. Seo and L.R. Varshney, \href{https://doi.org/10.1109/JSAIT.2022.3232222}{Hypergraph-based source codes for function computation under maximal distortion}, IEEE J. Sel. Areas Inf. Theory, doi 10.1109/JSAIT.2022.3232222. See also \href{https://arxiv.org/abs/2204.02586}{arXiv:2204.02586}.
+\bibitem{bry} R.E. Bryant, \href{https://doi.org/10.1109/TC.1986.1676819}{Graph-based algorithms for Boolean function manipulation}, IEEE Trans. Comput. C-35 (1986), 677--691.
+\bibitem{sch} I. Schiermeyer, \href{https://doi.org/10.26493/1855-3974.246.94d}{On the minimum rainbow subgraph number of a graph}, Ars Math. Contemp. 6 (2013), 83--88.
+\bibitem{rain} A. Popa, \href{https://doi.org/10.1016/j.tcs.2014.05.008}{Better lower and upper bounds for the minimum rainbow subgraph problem}, Theoret. Comput. Sci. (2014).
+\bibitem{chl} G.J. Chang, F.K. Hwang and S. Lin, \href{https://doi.org/10.1016/0166-218X(82)90067-1}{Group testing with two defectives}, Discrete Appl. Math. 4 (1982), 97--102.
+\bibitem{gt} M. Aldridge, O. Johnson and J. Scarlett, \href{https://arxiv.org/abs/1902.06002v4}{Group testing: an information theory perspective}, 2nd ed., arXiv:1902.06002v4 (2026).
+\bibitem{cdv} F. Cicalese, P. Damaschke and U. Vaccaro, \href{https://doi.org/10.1504/IJBRA.2005.008441}{Optimal group testing algorithms with interval queries and their application to splice site detection}, Int. J. Bioinform. Res. Appl. 1 (2005), 363--388.
+\bibitem{cdtw} F. Cicalese, P. Damaschke, L. Tansini and S. Werth, \href{https://doi.org/10.1016/j.dam.2006.07.002}{Overlaps help: Improved bounds for group testing with interval queries}, Discrete Appl. Math. 155 (2007), 288--299.
+\bibitem{bui} T.V. Bui, M. Cheraghchi, A.T.H. Nguyen and T.D. Nguyen, \href{https://arxiv.org/abs/2101.11294v2}{Improved algorithms for non-adaptive group testing with consecutive positives}, arXiv:2101.11294v2 (2021).
+\bibitem{juan} J.S.-T. Juan and G.J. Chang, \href{https://doi.org/10.1016/j.disc.2007.04.002}{Adaptive group testing for consecutive positives}, Discrete Math. 308 (2008), 1124--1129.
+\bibitem{lan} H. Chang and W.-C. Lan, \href{https://doi.org/10.1016/j.disc.2017.02.010}{Interval group testing for consecutive positives}, Discrete Math. 340 (2017), 1488--1496.
+\bibitem{geo} B.A. Berendsohn and L. Kozma, \href{https://arxiv.org/abs/2004.14632v4}{Geometric group testing}, arXiv:2004.14632v4 (2020).
+\bibitem{hl} F.K. Hwang and S. Lin, \href{https://doi.org/10.1007/BF00289521}{Optimal merging of 2 elements with $n$ elements}, Acta Informatica 1 (1971), 145--158.
+\bibitem{lisun} Q. Li, X. Sun and J. Zhang, \href{https://doi.org/10.4230/LIPIcs.ISAAC.2016.51}{On the optimality of tape merge of two lists with similar size}, ISAAC 2016, LIPIcs 64 (2016), Art.~51.
+\bibitem{box} S.G. Kobourov, M. L\"offler, F. Montecchiani, M. Pilipczuk, I. Rutter, R. Seidel, M. Sorge and J. Wulms, \href{https://doi.org/10.1609/aaai.v37i7.26006}{The influence of dimensions on the complexity of computing decision trees}, Proc. AAAI 37 (2023), 8343--8350.
+\bibitem{journal} S.G. Kobourov, M. L\"offler, F. Montecchiani, M. Pilipczuk, I. Rutter, R. Seidel, M. Sorge and J. Wulms, \href{https://doi.org/10.1016/j.artint.2025.104322}{The influence of dimensions on the complexity of computing decision trees}, Artificial Intelligence (2025), Art.~104322.
+\bibitem{he} X. He, \href{https://arxiv.org/abs/2509.11226v2}{Foundational theory for optimal decision tree problems. I. Algorithmic and geometric foundation}, preprint, arXiv:2509.11226v2 (2025).
+\bibitem{mc} D. McMorrow and J. Scarlett, \href{https://doi.org/10.1109/ITW62417.2025.11240510}{Optimal non-adaptive group testing with one-sided error guarantees}, IEEE Information Theory Workshop (2025), 1--6.
+\bibitem{cascade} W. Mirza, N. Karamchandani and N. Balachandran, \href{https://doi.org/10.1109/ITW61385.2024.10807006}{Cascaded group testing}, IEEE Information Theory Workshop (2024), 390--395.
+\bibitem{laber} E.S. Laber, R.L. Milidi\'u and A.A. Pessoa, \href{https://doi.org/10.1137/S0097539700381991}{On binary searching with nonuniform costs}, SIAM J. Comput. 31 (2002), 1022--1047.
+\bibitem{cicedge} F. Cicalese, B. Keszegh, B. Lidick\'y, D. P\'alv\"olgyi and T. Valla, \href{https://doi.org/10.1016/j.tcs.2016.07.019}{On the tree search problem with non-uniform costs}, Theor. Comput. Sci. 647 (2016), 22--32.
+\bibitem{tech} F. Cicalese, P. Damaschke and U. Vaccaro, \href{https://zenodo.org/records/14404062}{Optimal group testing strategies with interval queries and their application to splice site detection}, Universit\"at Bielefeld, Technische Fakult\"at, Report 2004-04 (cover title), Secs.~2--4.
+\bibitem{bit1} I.M. Yadykin, \href{https://patents.google.com/patent/RU2717934C1/en}{Device for on-bit range boundary detecting}, RU2717934C1 (2020). Abstract.
+\bibitem{bit2} I.M. Yadykin, \href{https://patents.google.com/patent/RU2759002C1/en}{Device of parallel-sequential structure for detecting the boundaries of the range of single bits}, RU2759002C1 (2021). Abstract.
+\bibitem{kar} F. Karpelevitch, \href{https://arxiv.org/abs/2609.38489}{Certified exact bounds for adaptive quantitative group testing with two defectives}, arXiv:2609.38489 (2026).
+\bibitem{robot} P. Damaschke, \href{https://www.cse.chalmers.se/~ptr/robot.pdf}{Finding defectives on a line by random docking and interval group tests}, Discrete Math. Algorithms Appl. 9 (2017), 1750029.
+\bibitem{orl} A. Orlitsky and J. Roche, \href{https://doi.org/10.1109/SFCS.1995.492580}{Coding for computing}, FOCS (1995).
+\bibitem{cha} N. Charpenay, M. Le Treust and A. Roumy, \href{https://arxiv.org/abs/2211.03649v2}{Optimal zero-error coding for computing under pairwise shared side information}, arXiv:2211.03649v2 (2022).
+\bibitem{zha} R. Zhang, J. Yang and X. Guang, \href{https://arxiv.org/abs/2612.16398v1}{Asymmetric zero-error distributed function compression: A set-theoretic approach}, arXiv:2612.16398v1 (2026).
+\bibitem{gan} V. Gandikota, N. Polyanskii and H. Yang, \href{https://arxiv.org/abs/2310.09613v2}{Combinatorial group testing in presence of deletions}, arXiv:2310.09613v2 (2025).
+\end{thebibliography}
+\paragraph{Author contribution.}
+Lucas Popa is the sole human author. He set the research objectives, directed the mathematical investigation and computational experiments, and reviewed the proofs, code and manuscript. He reports having personally reproduced and audited the work. He used Supercity, other research software and the AI tools described below. He takes responsibility for the results and the manuscript.
+\paragraph{AI disclosure.}
+OpenAI ChatGPT and Codex contributed to (1) formulating the adaptive
+search, minimum-cost wiring and spurious-hit questions, (2) designing the
+triangular representation, diagonal decomposition and error model,
+(3) developing the central proofs, including the lower bounds, constructive
+trees, subproblem exchange, false-hit classification, calibration, boundary certificates, unavailable contacts, diagnostic communication, the forbidden-pair characterization, discovery and verification of the four-word code, the extension count, bank transfer, contact minimization, forced-edge enumeration, window bounds, inventory counts, decision diagrams, packing, machine design and runtime analysis, and writing the
+formalizations and programs, (4) drafting and revising the manuscript,
+(5) searching for errors and running checks, and (6) screening literature
+and preparing the replication materials. A local Qwen-derived model was
+also used for critical prompts on scaling and overlapping response images.
+Its proposed examples failed direct checks. Undermind and Pendar assisted
+with literature discovery and citation checks. CoChat was queried for
+additional records.
+\end{document}

@@ -1,0 +1,22 @@
+21 14 1 excluded_tree14 13956
+21 15 3 excluded_clique 16072
+21 15 3 excluded_partition 42962
+21 15 3 unclassified 49928
+21 15 6 excluded_clique 1908
+21 15 6 excluded_partition 3672
+21 15 6 excluded_tree15 1550
+21 15 12 excluded_clique 2105
+21 15 12 excluded_partition 994
+21 15 12 unclassified 7315
+22 14 0 additional_witness 10
+22 14 0 lean_witness 1
+22 14 0 unclassified 337
+22 15 1 unclassified 114
+total 140924
+additional_witness 10
+excluded_clique 20085
+excluded_partition 47628
+excluded_tree14 13956
+excluded_tree15 1550
+lean_witness 1
+unclassified 57694

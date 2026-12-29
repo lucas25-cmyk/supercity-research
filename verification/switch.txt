@@ -1,0 +1,7 @@
+PASS n=56 logical layouts=190 sample layouts=3 answer paths=5008 peak=11
+PASS n=57 logical layouts=20 sample layouts=2 answer paths=3382 peak=11
+PASS n=112 logical layouts=4496388 sample layouts=7 answer paths=47320 peak=13
+PASS n=113 logical layouts=91390 sample layouts=5 answer paths=33680 peak=13
+PASS n=114 logical layouts=9880 sample layouts=4 answer paths=27116 peak=13
+PASS n=115 logical layouts=780 sample layouts=3 answer paths=20464 peak=13
+PASS n=116 logical layouts=1 sample layouts=1 answer paths=6787 peak=13

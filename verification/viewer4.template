@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Two diagnostic bits • Supercity</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ee;color:#1b302e;font:16px/1.48 system-ui,sans-serif}main{max-width:1000px;margin:auto;padding:26px 4vw 48px}
+header{display:flex;justify-content:space-between;border-bottom:1px solid #819e97;padding-bottom:12px;letter-spacing:.12em;font:600 12px ui-monospace,monospace}
+h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.14}h1{font-size:clamp(40px,6vw,68px);margin:.45em 0 .23em;letter-spacing:-.035em}
+h2{font-size:28px;margin:14px 0 10px}p{max-width:710px;margin:10px 0 20px}label{font-weight:600;font-size:14px}
+input,button{font:inherit;color:inherit;border:1px solid #92a09a;border-radius:5px;padding:10px;background:white}input{display:block;margin-top:4px;width:100%;font-family:monospace}button{cursor:pointer;padding:8px 12px;font-size:14px}button:hover,button:focus-visible{background:#daf0db;color:#163130}button[type=submit]{background:#0c574c;color:white;padding:12px 24px;border:0}form{display:grid;grid-template-columns:1.3fr 1fr auto;gap:12px;align-items:end;margin-bottom:14px}
+nav{display:flex;flex-wrap:wrap;gap:7px}.panel{display:grid;grid-template-columns:repeat(4,1fr);background:#133f39;color:#fff;padding:20px;gap:10px;border-radius:8px;margin-top:18px}.panel b{display:block;font:34px Georgia;color:#d2f39d;margin-top:3px}.panel span{font-size:13px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:15px}table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums}td,th{padding:7px 4px;border-bottom:1px solid #cad2c6;font-size:14px}tr.on{color:#075948;background:#e0edd2;font-weight:700}aside{color:#52635f;font-size:14px;margin:12px 0}.bad{color:#963524;font-weight:600}footer{border-top:1px solid #8ca099;margin-top:28px;padding:12px 0;font-size:13px}details{margin-top:18px}summary{cursor:pointer}
+@media(max-width:670px){form,.cols{grid-template-columns:1fr}.panel{grid-template-columns:1fr 1fr}.cols{gap:4px}header{letter-spacing:0}main{padding:18px}}
+</style><main>
+<header><span>SUPERCITY &nbsp;/&nbsp; 112 SITES</span><span>THEOREM 11</span></header>
+<h1>Two diagnostic bits</h1>
+<p>Which alarms are furthest apart? The encoder knows only the failed connections. It sends two bits to a reader that can use at most 14 readings, including the initial OR.</p>
+<form id="controls">
+<label>Failed contacts (up to 6)<input id="off" value="81 82 83 89 91 104"></label>
+<label>Active sites<input id="active" value="81 83 104"></label>
+<button type="submit">Run reader</button></form>
+<nav><button id="miss">Hidden endpoints</button><button id="hit">Interior hit</button><button id="empty">No alarms</button><button id="limit">Seven failures</button></nav>
+<aside>Use spaces or commas. Initial contacts occupy 1–9 and 81–112. All 112 sites remain visible to subsequent scans.</aside>
+<div id="error" class="bad" role="alert"></div>
+<section id="view" aria-live="polite"></section>
+<details><summary>Why the first two examples differ</summary><p>Sites 81 and 104 have failed connections to the first gate. Replacing active site 83 with 84 gives a hit. Both samples have the same extreme alarms. The report stays 11 because only the failure set determines it.</p><p>Each row of the encoder lists pairs that cannot both have failed when that row is sent. Blocking all four rows would require at least seven contacts. On a miss the corresponding endpoint pairs can be discarded.</p></details>
+<footer>Supercity 63 · Exact finite model · Lucas Popa · Local computation with no network requests</footer></main>
+<script>
+const E=@@four.json@@,cert=@@fourTrees.json@@;
+const word=i=>i.toString(2).padStart(2,'0'),wired=i=>i<=9||i>=81;
+function parse(s){
+ const a=[...new Set(s.trim().split(/[\s,]+/).filter(Boolean).map(Number))];
+ if(a.some(i=>!Number.isInteger(i)||i<1||i>112))throw Error("Use integer sites from 1 to 112.");
+ return a;
+}
+function decode(w,bit,scan){
+ let u=cert.roots[bit?"hit":w],pts=[],trace=[];
+ for(let a=1;a<=112;a++)for(let b=a;b<=112;b++){
+  if(bit?(a<=9||b>=81):!E[w].some(e=>e[0]===a&&e[1]===b))pts.push([a,b]);
+ }
+ if(!bit)pts.push([]);
+ while(u){
+  const [dim,k,l,r]=cert.pool[u-1],lo=dim?113-k:1,hi=dim?112:k,hit=scan(lo,hi);
+  pts=pts.filter(p=>p.some(i=>lo<=i&&i<=hi)===hit);
+  u=hit?l:r;
+  trace.push([lo,hi,+hit,pts.length]);
+  if(trace.length>13)throw Error("Invalid depth.");
+ }
+ if(pts.length!==1)throw Error("Invalid answer set.");
+ return {trace,answer:pts[0]};
+}
+function run(D,S){
+ if(D.some(i=>!wired(i)))throw Error("A failed connection must belong to the initial bank.");
+ const blocked=E.map(row=>row.find(e=>e.every(i=>D.includes(i))));
+ if(D.length>6)throw Error(blocked.every(Boolean)?"All four messages are blocked. These seven contacts show why the six-failure limit matters for these lists.":"The proof covers at most six failed contacts.");
+ let w=blocked.findIndex(p=>!p),bit=S.some(i=>wired(i)&&!D.includes(i));
+ return {w,bit,blocked,...decode(w,bit,(a,b)=>S.some(i=>a<=i&&i<=b))};
+}
+const el=id=>document.getElementById(id);
+function show(){
+ el("error").textContent="";el("view").innerHTML="";
+ try{
+ const {w,bit,blocked,trace,answer}=run(parse(el("off").value),parse(el("active").value));
+ const top=[["Message",word(w)],["First OR",bit?"Hit":"Miss"],["Endpoints",answer.join(" · ")||"Empty"],["Readings",(trace.length+1)+" / 14"]];
+ el("view").innerHTML='<div class="panel">'+top.map(([s,v])=>'<span>'+s+'<b>'+v+'</b></span>').join("")+'</div><div class="cols"><div><h2>Encoder</h2><table><tr><th>Bits</th><th>Pairs</th><th>First blocking pair</th></tr>'+
+ blocked.map((b,i)=>'<tr class="'+(i===w?'on':'')+'"><td>'+word(i)+'</td><td>'+E[i].length+'</td><td>'+(b?b.join(" and "):i===w?"Sent":"Available")+'</td></tr>').join("")+'</table><aside>The first available message wins. A hit uses the common tree. A miss selects the tree for the sent message.</aside></div><div><h2>Reader</h2><table><tr><th>Read</th><th>Sites</th><th>OR</th><th>Labels left</th></tr><tr><td>1</td><td>Live contacts</td><td>'+Number(bit)+'</td><td>'+(bit?3772:6329-E[w].length)+'</td></tr>'+
+ trace.map(([a,b,z,n],i)=>'<tr><td>'+(i+2)+'</td><td>'+a+'–'+b+'</td><td>'+z+'</td><td>'+n+'</td></tr>').join("")+'</table></div></div>';
+ }catch(e){el("error").textContent=e.message}
+}
+el("controls").onsubmit=e=>{e.preventDefault();show()};
+for(const [key,d,s] of [["miss","81 82 83 89 91 104","81 83 104"],["hit","81 82 83 89 91 104","81 84 104"],["empty","",""],["limit","81 82 83 85 86 89 91","81 83 104"]]){
+ el(key).onclick=()=>{el("off").value=d;el("active").value=s;show()};
+}
+show();
+</script></html>

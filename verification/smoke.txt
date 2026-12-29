@@ -1,0 +1,2 @@
+PASS one-site solution and both trees. Charge 378373618.
+PASS one-site spurious-hit infeasibility.

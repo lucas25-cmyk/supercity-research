@@ -1,0 +1,4 @@
+PASS n=57 layouts=42 distinct first-answer/output paths=70800 ambiguous extras=1332 peak reads=11 mandatory=[]
+PASS n=116 layouts=2 distinct first-answer/output paths=13574 ambiguous extras=0 peak reads=13 mandatory=[1, 2, 3, 4, 5, 6, 7, 110, 111, 112, 113, 114, 115, 116]
+PASS brute-force comparison sites=1..9 screened families=394 guarded and ordinary instances=236 mask comparisons=34632
+PASS rejected four corrupted roots including both directions and an exclusion

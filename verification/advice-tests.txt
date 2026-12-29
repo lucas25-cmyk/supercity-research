@@ -1,0 +1,11 @@
+PASS all 4496388 23-bit rank round-trips
+PASS 13 responses 39772 representative answer classes, peak 13
+PASS 14 responses 39772 representative answer classes, peak 14
+PASS 15 responses 39772 representative answer classes, peak 15
+PASS 30000 seeded replays including gap, failure and empty cases
+PASS depth-10 shared miss tree on two distinct maximum-size miss sets, omitting only pair (5,6)
+PASS all 5996 labels of the 109-site miss template
+PASS both ratio inequalities at eight dyadic scales
+PASS report 3 6284 possible miss labels, including empty
+PASS report 4 6098 possible miss labels, including empty
+PASS all five messages reached, all unused three-bit words rejected

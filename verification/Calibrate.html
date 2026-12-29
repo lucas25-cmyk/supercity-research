@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Supercity 54 · Calibration bench</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f5;color:#132e36;font:16px/1.5 system-ui,sans-serif}main{max-width:1020px;margin:auto;padding:36px 20px}header{border-bottom:1px solid #c8d6d3;padding-bottom:20px}h1,h2,p{margin:0 0 12px}h1{font-size:clamp(30px,4vw,46px);letter-spacing:-.04em;line-height:1.1}h2{font-size:20px}p{max-width:78ch}small,.label{font:700 12px/1.5 system-ui;letter-spacing:.12em;color:#216157;text-transform:uppercase}.label{margin:0 0 10px}.grid{display:grid;grid-template-columns:1.05fr 1fr;gap:20px;margin:20px 0}section{background:white;border:1px solid #d8e2e0;border-radius:15px;padding:21px}textarea{display:block;width:100%;font:17px/1.4 monospace;border:1px solid #829d98;border-radius:8px;padding:10px;margin:12px 0 6px}button{border:1px solid #b7ccc6;color:#16413d;background:#f0f6f5;padding:9px 13px;border-radius:8px;cursor:pointer;font:600 14px/1.3 system-ui;margin:2px}button:hover{background:#dcece8}button.action{color:white;background:#006455;border-color:#006455}.board{display:grid;grid-template-columns:repeat(14,1fr);gap:5px;margin:12px 0}.board button{padding:11px 0;margin:0;border-bottom:4px solid #d4dddf}.board .wired{border-bottom-color:#cf7609}.board .on{background:#004e49;color:#fff}output{display:block;font-size:26px;font-weight:750;line-height:1.3;margin-bottom:8px}label{display:block;font-weight:600}table{width:100%;border-collapse:collapse}td,th{padding:8px 10px;text-align:left;border-bottom:1px solid #dde6e4;font-variant-numeric:tabular-nums}td:last-child{color:#00584e;font-weight:bold}#error{color:#ad2618}.quiet{font-size:14px;color:#445c63;margin:6px 0 0}.check{margin-top:15px}input{accent-color:#006455}footer{margin:22px 0 0}a{color:#006455}@media(max-width:700px){.grid{grid-template-columns:1fr}.board{grid-template-columns:repeat(7,1fr)}section{padding:15px}td{font-size:14px}main{padding:20px 12px}}
+</style>
+<main><header><div class="label">Supercity 54 &nbsp; / &nbsp; Offline experiment</div><h1>One swap protects the fourth case</h1>
+<p>A bank of 28 alarms gets nine yes-or-no readings. Declare up to four outputs that may cause a false first hit. The default example is the only quartet that defeats layout B. Switch one contact and try the same reading again.</p></header>
+<div class="grid"><section><h2>1 &nbsp; Declare susceptible outputs</h2>
+<label for="faults">Endpoint pairs</label><textarea id="faults" rows="2" spellcheck="false">8,8 8,9 8,10 9,9</textarea>
+<p class="quiet">Separate pairs by spaces. Use 29,0 for an empty snapshot. Leave blank for reliable sensing.</p>
+<button class="action" id="apply">Apply declaration</button><button id="critical">Exception</button><button id="clean">None</button><div id="error" role="alert"></div></section>
+<section><h2>2 &nbsp; Choose a layout</h2><output id="choice"></output><p id="why"></p><label class="check"><input type="checkbox" id="force"> Keep layout B even if it fails</label><p class="quiet">The check tests both trees against all eligible outputs before using the snapshot.</p></section></div>
+<section><h2>3 &nbsp; Toggle active alarms</h2><div class="board" id="board"></div><p class="quiet">Dark teal means active. Amber underlines mark the nine contacts tested first. Changing a snapshot leaves the installed layout unchanged.</p>
+<button id="single">Site 9</button><button id="empty">Empty</button><button id="site322">SNOTEL 322</button><button id="site415">SNOTEL 415</button>
+<label class="check"><input type="checkbox" id="inject" checked> Inject a false first hit when the declaration permits one</label></section>
+<section style="margin-top:20px"><h2>4 &nbsp; Inspect the response path</h2><output id="answer" aria-live="polite"></output><p id="note"></p>
+<table><thead><tr><th>Read</th><th>Test</th><th>Bit</th></tr></thead><tbody id="log"></tbody></table></section>
+<footer class="quiet">The two SNOTEL examples encode a daily increase in snow water equivalent in Colorado from May 1–28, 2024. Day 1 is the reference. Data from the <a href="https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriplets=322%3ACO%3ASNTL%2C415%3ACO%3ASNTL&amp;elements=WTEQ%2CSNWD&amp;duration=DAILY&amp;beginDate=2024-05-01&amp;endDate=2024-05-28&amp;returnSuspectData=false">USDA NRCS Air and Water Database</a>. This replays fixed historical data. All faults are simulated. No live hazard assessment or timing claim.</footer></main>
+<script id="engine">
+const A=[1,2,3,4,5,6,7,8,28],B=[1,2,3,4,5,6,7,27,28],star="8,8 8,9 8,10 9,9";
+function parse(s){
+ const f=new Set();
+ for(const p of s.trim().split(/\s+/).filter(Boolean)){
+  if(!/^\d{1,2},\d{1,2}$/.test(p))throw Error('Use pairs such as 8,10 separated by spaces.');
+  let [a,b]=p.split(',').map(Number);
+  if(!(1<=a&&a<=b&&b<=28||a==29&&b==0))throw Error('Invalid pair. Use 1 ≤ first ≤ last ≤ 28, or 29,0.');
+  f.add([a,b].join(','));
+ }
+ if(f.size>4)throw Error('Declare at most four distinct outputs.');
+ return f;
+}
+function axis(points){
+ const memo=new Map();
+ function sub(S,d){
+  if(S.length>2**d)return null;
+  if(S.length<=1)return {result:S[0]||[29,0]};
+  const key=d+'|'+S.join(';');if(memo.has(key))return memo.get(key);
+  for(let j=0;j<2;j++){
+   const vals=[...new Set(S.map(p=>p[j]))].sort((x,y)=>x-y);
+   let l=0,r=vals.length-2;
+   while(l<=r){
+    let m=(l+r)>>1,t=vals[m],lo=sub(S.filter(p=>p[j]<=t),d-1);
+    if(!lo){r=m-1;continue}
+    let hi=sub(S.filter(p=>p[j]>t),d-1);
+    if(!hi){l=m+1;continue}
+    let ans=j?{prefix:false,t:t+1,yes:hi,no:lo}:{prefix:true,t,yes:lo,no:hi};
+    memo.set(key,ans);return ans;
+   }
+  }
+  memo.set(key,null);return null;
+ }
+ return sub(points,8);
+}
+function build(F,forceB=false){
+ const exceptional=star.split(' ').every(k=>F.has(k));
+ const P=exceptional&&!forceB?A:B,yes=[],no=[[29,0]];
+ for(let i=1;i<=28;i++)for(let j=i;j<=28;j++){
+  if(P.some(p=>i<=p&&p<=j)||F.has(i+','+j))yes.push([i,j]);
+  if(!P.includes(i)&&!P.includes(j))no.push([i,j]);
+ }
+ if(F.has('29,0'))yes.push([29,0]);
+ return {P,yes:axis(yes),no:axis(no),F,exceptional};
+}
+function run(c,active,inject){
+ if(!c.yes||!c.no)return null;
+ let v=[...active],truth=v.length?[Math.min(...v),Math.max(...v)]:[29,0];
+ let hit=c.P.some(k=>active.has(k)),fault=!!(inject&&!hit&&c.F.has(truth.join(',')));
+ let queries=[['OR of '+c.P.join(', '),+(hit||fault)]],t=hit||fault?c.yes:c.no;
+ while(!t.result){
+  let b=v.some(k=>t.prefix?k<=t.t:k>=t.t);
+  queries.push([t.prefix?'Prefix 1–'+t.t:'Suffix '+t.t+'–28',+b]);t=b?t.yes:t.no;
+ }
+ if(String(t.result)!==String(truth)||queries.length>9)throw Error('Trace verification failed.');
+ return {result:t.result,queries,fault};
+}
+</script><script>
+const el=id=>document.getElementById(id);
+let active=new Set([9]),c=null;
+function draw(){
+ el('board').replaceChildren();el('log').replaceChildren();
+ for(let i=1;i<=28;i++){
+  let b=document.createElement('button');b.textContent=i;
+  b.className=(active.has(i)?'on ':'')+(c&&c.P.includes(i)?'wired':'');
+  b.setAttribute('aria-pressed',active.has(i));b.onclick=()=>{if(active.has(i))active.delete(i);else active.add(i);draw()};el('board').append(b);
+ }
+ let a=c&&run(c,active,el('inject').checked);
+ el('choice').textContent=c?(c.P===A?'Layout A · 27 → 8':'Layout B · standard'):'Apply a valid declaration';
+ el('why').textContent=!c?'':!a?'No eight-reading hit tree exists. Clear the checkbox below to allow the swap.':c.exceptional?'Site 8 covers three of the four declared outputs. Only (9,9) is new to the hit tree.':'Both continuation trees fit in eight readings.';
+ el('answer').textContent=!a?'No guaranteed path':(a.result[1]?'First '+a.result[0]+' · Last '+a.result[1]:'Empty')+' · '+a.queries.length+' reads';
+ el('note').textContent=a?(a.fault?'Injected a false first hit. All later answers are exact.':'All responses were honest.'):'';
+ if(a)a.queries.forEach(([s,b],i)=>{let r=el('log').insertRow();for(let value of [i+1,s,b])r.insertCell().textContent=value});
+}
+function apply(){el('error').textContent='';try{c=build(parse(el('faults').value),el('force').checked)}catch(e){el('error').textContent=e.message;c=null}draw()}
+el('faults').oninput=()=>{c=null;draw()};el('apply').onclick=apply;el('force').onchange=apply;el('inject').onchange=draw;
+el('critical').onclick=()=>{el('faults').value=star;apply()};el('clean').onclick=()=>{el('faults').value='';apply()};
+for(let [id,v] of [['single',[9]],['empty',[]],['site322',[6,7,9]],['site415',[7,21,22]]])el(id).onclick=()=>{active=new Set(v);draw()};apply()
+</script></html>

@@ -1,0 +1,4 @@
+Isolated complements without 83,104,105. Tail masks start at 105.
+One tail, core is a feasible ten-set 1225 [(2, 175), (4, 175), (8, 175), (16, 175), (32, 175), (64, 175), (128, 175)]
+Two tails 17544 [(6, 7130), (12, 10414)]
+PASS ordinary ten-set price checks

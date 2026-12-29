@@ -1,0 +1,618 @@
+Lean (version 4.26.0, x86_64-unknown-linux-gnu, commit d8204c9fd894f91bbb2cdfec5912ec8196fd8562, Release)
+Endpoint 'Audit.PathPeriod.Profile.Windows.Threshold.Depth.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.fourteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.coarse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.axis' depends on axioms: [propext, Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.info' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.encode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.equivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.summary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.realize' depends on axioms: [propext, Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.budgetGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.sameAnswers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.monotoneDepth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.wideBand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.narrowBand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.firstOnly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.permitted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.fixedCriterion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.countList' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.memList' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wiring 'Audit.PathPeriod.Profile.Windows.Threshold.Depth.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+Savings 'Audit.PathPeriod.Profile.Windows.Threshold.Depth.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.nineteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.twenty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.upperWires' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.lowerWires' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bridge 'Audit.PathPeriod.Profile.Windows.Threshold.Depth.hitImage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.missImage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.rightSummary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.leftSummary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Join 'Audit.PathPeriod.Profile.Windows.Threshold.Depth.beforeMin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.afterMax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.independent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.splitCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diagonal 'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Diagonal.lowImage' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Diagonal.highImage' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Diagonal.oneContact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Engine
+Programs
+Recursion 'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Diagonal.baseExact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Diagonal.nextExact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Diagonal.exactBuild' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Optimizer 'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Diagonal.noiseless' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Diagonal.thinning' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Diagonal.rawSound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Diagonal.rawComplete' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Diagonal.optimal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Diagonal.impossible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Diagonal.snapshot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Runtime 'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Diagonal.buildWork' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Diagonal.polynomial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Diagonal.scoreBound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Diagonal.outputBound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Controller 'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Diagonal.endToEnd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Diagonal.boundedScore' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Nine 'Audit.PathPeriod.Profile.Windows.Threshold.Depth.sharpNine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.firstNineFail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+RAM 'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Diagonal.Fast.oneAddr' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Diagonal.Fast.fillScan' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Diagonal.Fast.target' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Scatter 'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Diagonal.Fast.denseExact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Indexed 'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Diagonal.Fast.fastSound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Diagonal.Fast.fastNone' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Diagonal.Fast.sameOptimum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Machine 'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Diagonal.Fast.seedExec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Diagonal.Fast.moveExec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Schedule 'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Diagonal.Fast.buildExec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Diagonal.Fast.machineEq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Cycles 'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Diagonal.Fast.exactCycles' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Diagonal.Fast.machineOptimal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Diagonal.Fast.machineNone' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Diagonal.Fast.timeBound' depends on axioms: [propext, Quot.sound]
+Tape
+Decoder 'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Diagonal.Fast.decoderOK' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Uniform 'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Diagonal.Fast.uniformTime' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Diagonal.Fast.cpuBound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Diagonal.Fast.cpuOptimal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Diagonal.Fast.cpuNone' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Diagonal.Fast.cpuReads' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Extension 'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Diagonal.Fast.extRule' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Diagonal.Fast.spare' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Exchange
+BridgeFlags 'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Diagonal.Fast.Compact.leftBridge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Diagonal.Fast.Compact.rightBridge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SmallRAM 'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Diagonal.Fast.Compact.oneAddr' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Diagonal.Fast.Compact.fillScan' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SmallBase 'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Diagonal.Fast.Compact.baseSmall' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SmallLayer 'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Diagonal.Fast.Compact.mergeSafe' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Diagonal.Fast.Compact.denseExact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SmallOptimal 'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Diagonal.Fast.Compact.fastSound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Diagonal.Fast.Compact.fastNone' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Diagonal.Fast.Compact.sameOptimum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SmallMachine 'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Diagonal.Fast.Compact.seedExec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Diagonal.Fast.Compact.moveExec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Diagonal.Fast.Compact.buildExec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Diagonal.Fast.Compact.machineEq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SmallCycles 'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Diagonal.Fast.Compact.codeTime' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Diagonal.Fast.Compact.timeBound' depends on axioms: [propext,
+ Quot.sound]
+SmallDecoder 'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Diagonal.Fast.Compact.decoderOK' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SmallCPU 'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Diagonal.Fast.Compact.uniformTime' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Diagonal.Fast.Compact.cpuBound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Diagonal.Fast.Compact.cpuOptimal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Diagonal.Fast.Compact.cpuNone' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Diagonal.Fast.Compact.cpuReads' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Obstruction 'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Diagonal.Fast.Compact.pivotCriterion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Diagonal.Fast.Compact.dominant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Diagonal.Fast.Compact.forcedCore' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Reserve 'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Diagonal.Fast.Compact.inventoryBound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Diagonal.Fast.Compact.exactCatalogue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Diagonal.Fast.Compact.catalogueSize' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Diagonal.Fast.Compact.inventoryWitness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Diagonal.Fast.Compact.reserveCore' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Advice 'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.clip80' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.unionBound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.countWords' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.linearBits' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Sharing 'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.massGap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.classBound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.allWords' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.blind' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+GapMass 'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.gapMass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ClipEmbed 'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.clipEmbed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Switching 'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.switchClass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.switching' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.blindSwitch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+TreeCheck 'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.checked' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.refineTree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+BaseTrees 'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.hitBase' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.missBase' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Achieve 'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.bitmap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.blindUpper' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Coded 'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.entropy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.coded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Reports 'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.fewReports' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Forbidden 'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.forbiddenCriterion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.sizeFour' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+AuditLeaves 'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.replySound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FourteenTrees 'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.shortTree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.alphaTree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.betaTree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Five 'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.fiveWords' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Concentration 'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.concentration' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.unionNineteen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Shared 'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.directedCount' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.payPrivate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.commonCharge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.unionTwenty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.allAvoid' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.mixedRemainder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Projection 'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.projectEncoder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.bankTransfer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.twentyTight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ThinTrees 'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.thinATree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.thinBTree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Thin 'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.thinSize' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.thinSub' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.thinFive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Triangle 'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.fourFamilies' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.localEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.triangleCriterion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.tableNoThree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.triangleFromTable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.cliqueToTable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.triangleFromCliques' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.nonClique4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PatchTrees 'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.patch0Tree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.patch1Tree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.patch2Tree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.patch3Tree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.patch4Tree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Patch 'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.size26' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.coverage26' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.treeRegion26' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.patchFive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Patch25Trees 'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.patch25_0Tree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.patch25_1Tree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.patch25_2Tree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.patch25_3Tree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.patch25_4Tree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Patch25 'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.size25' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.coverage25' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.treeRegion25' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.report25' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+WindowPrice 'Audit.WindowPrice.supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.WindowPrice.mixedPrice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.WindowPrice.universalPrivate' depends on axioms: [propext, Quot.sound]
+'Audit.WindowPrice.windowMinimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.WindowPrice.saturated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.WindowPrice.tight21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.WindowPrice.tailContradiction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.WindowPrice.earlyEdge' depends on axioms: [propext, Quot.sound]
+'Audit.WindowPrice.sharpSupply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.WindowPrice.middleSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.WindowPrice.largeRoom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.WindowPrice.shortPartner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.WindowPrice.largeBank' depends on axioms: [propext, Classical.choice, Quot.sound]
+BankFloor 'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.graphInside' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.windowFloor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+OmitTrees 'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.omitATree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.omitBTree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Omit 'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.omitReport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.omitSize' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.omitSub' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.omitFive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Exact31 'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.omitExact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.padReports' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.omitSpectrum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SlotCap 'Audit.WindowPrice.slotBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.WindowPrice.capacityPolynomial' depends on axioms: [propext, Quot.sound]
+'Audit.WindowPrice.twentyTwoPolynomial' depends on axioms: [propext, Quot.sound]
+'Audit.WindowPrice.fourShared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.WindowPrice.tenSplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.WindowPrice.splitPartnerCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.WindowPrice.normalCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Release 'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.releaseLocal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.releaseVertex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.releaseSupport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Anchor 'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.forcedRole' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.bankAnchor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CoreLoad 'Audit.WindowPrice.split_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.WindowPrice.total_load' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.WindowPrice.twoRoles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.WindowPrice.fourteenRoles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.WindowPrice.caps21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.WindowPrice.caps22' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pivot 'Audit.WindowPrice.surplus21' depends on axioms: [propext, Quot.sound]
+'Audit.WindowPrice.charge21' depends on axioms: [propext, Quot.sound]
+'Audit.WindowPrice.firstPivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.WindowPrice.nextPivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.WindowPrice.shares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.WindowPrice.omission' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.WindowPrice.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.WindowPrice.cheapPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+CostGate 'Audit.WindowPrice.Gate.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.WindowPrice.Gate.conflict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.WindowPrice.Gate.joinPass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.WindowPrice.Gate.clip' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourRows
+Pack4 'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.endsLegal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.unionSeven' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Encoder4 'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.selectOK' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.image4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.encoderWorks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Word0 'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.word0Tree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Word1 'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.word1Tree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Word2 'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.word2Tree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Word3 'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.word3Tree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ExactFour 'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.fourTrees' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.switchSpectrum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.exactRightPlus' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.fullSpectrum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.rightSpectrum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.exactBits4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PASS 78 modules, 252 named audits. Combined staged logs. See Exact.md and Window.md for scope.

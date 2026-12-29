@@ -1,0 +1,9 @@
+PASS n=57 D=11 m=38 k=19 rejected cores=41 valid k,k+1 counts=(40, 2) proof nodes=1630
+PASS n=58 D=11 m=38 k=20 rejected cores=22 valid k,k+1 counts=(0, 0) proof nodes=1217
+PASS n=116 D=13 m=77 k=39 rejected cores=103 valid k,k+1 counts=(2, 0) proof nodes=8391
+PASS n=117 D=13 m=77 k=40 rejected cores=64 valid k,k+1 counts=(0, 0) proof nodes=6156
+PASS n=56 D=11 k=18 tolerance=2 obstruction=[1, 2, 56] cores=63 nodes=1394
+PASS n=112 D=13 k=35 tolerance=6 obstruction=[1, 2, 3, 4, 110, 111, 112] cores=197 nodes=8159
+PASS n=113 D=13 k=36 tolerance=4 obstruction=[1, 2, 3, 112, 113] cores=200 nodes=9451
+PASS n=114 D=13 k=37 tolerance=3 obstruction=[1, 2, 113, 114] cores=162 nodes=8081
+PASS n=115 D=13 k=38 tolerance=2 obstruction=[1, 2, 115] cores=165 nodes=7537

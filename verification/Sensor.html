@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Supercity · Endpoint search</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f3ed;color:#132e2c;font:16px/1.48 system-ui,sans-serif}main{max-width:1000px;margin:auto;padding:34px 24px}
+header,.row,nav{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between}header{border-bottom:1px solid #b6c7bf;padding-bottom:16px}
+small,.tag,header{font:bold 11px/1.5 ui-monospace,monospace;letter-spacing:1.5px;text-transform:uppercase}.tag{color:#19695a}h1{font:normal clamp(32px,5vw,52px)/1.06 Georgia,serif;margin:28px 0 10px}p{margin:8px 0 20px;max-width:77ch}
+button,select{font:600 14px system-ui;cursor:pointer;background:white;color:inherit;border:1px solid #aac1ba;border-radius:7px;padding:10px 14px;min-height:40px}button:hover{background:#d9eee5}button:focus-visible,select:focus-visible{outline:3px solid #d98e3a;outline-offset:2px}button:disabled{opacity:.43;cursor:default}
+section{padding:23px;background:#fff;border:1px solid #cfdbd6;border-radius:13px}.group{display:flex;gap:8px;align-items:center;flex-wrap:wrap}#bank{display:grid;grid-template-columns:repeat(14,1fr);gap:6px;margin:25px 0 15px}.sensor{min-width:0;padding:8px 2px 5px;background:#eff3ef;border:2px solid transparent;display:grid;justify-items:center;gap:7px;font:13px ui-monospace,monospace}
+.sensor:before,.dot{content:"";width:13px;height:13px;border-radius:50%;display:inline-block;background:#a4b9b1}.sensor[aria-pressed=true]:before,.alarm{background:#d44c21;box-shadow:0 0 0 3px #ffe2d7}
+.sensor.probe{border-color:#167766;background:#d8f3e6}.sensor.endpoint{background:#174a43;color:white}
+.key{font-size:13px;display:flex;gap:16px;flex-wrap:wrap;color:#466059}.key span{display:flex;align-items:center;gap:7px}.key i{width:13px;height:13px;display:inline-block}.outline{border:2px solid #167766}.finish{background:#174a43}
+.panel{margin-top:20px;padding:19px 0;border-top:1px solid #cfdbd6}#question{font:26px/1.25 Georgia,serif;margin:6px 0 8px}#answer{font-size:15px;color:#385851}#next{background:#155648;color:white}.stats{display:grid;grid-template-columns:repeat(3,1fr);background:#133d37;color:#fff;border-radius:12px;padding:17px 0;margin-top:20px}.stats div{padding:0 20px}.stats div+div{border-left:1px solid #6d9487}.stats b{font:36px Georgia;display:block}.stats small{color:#c3e4d6}footer{font-size:14px;margin:14px 0;color:#466059}ol{padding-inline-start:28px;font:14px/1.6 ui-monospace,monospace}details{margin-top:20px}summary{cursor:pointer;font-weight:600}
+@media(max-width:640px){#bank{grid-template-columns:repeat(7,1fr)}main{padding:19px 12px}section{padding:15px}.stats div{padding:0 10px}.stats small{letter-spacing:.15px;font-size:10px}.stats b{font-size:31px}button{padding:9px 11px}}
+</style>
+<main>
+<header><span>Supercity &nbsp; / &nbsp; Applied mathematics</span><span>Interactive proof example &nbsp; 01</span></header>
+<h1>Find the outermost alarms</h1>
+<p>Choose any active sensors. A controller gets one yes-or-no answer per round. It can check both ends together once, then must check just one end at a time.</p>
+<section>
+<div class="row"><div class="group"><label for="size" class="tag">Sensor bank</label><select id="size"><option>14</option><option>28</option><option>56</option><option>112</option></select></div><div class="group"><button id="example">Example</button><button id="random">Random</button><button id="clear">Clear</button></div></div>
+<div id="bank" aria-label="Choose active sensors"></div>
+<div class="key"><span><i class="dot alarm"></i> Alarm</span><span><i class="outline"></i> Tested now</span><span><i class="finish"></i> Identified endpoint</span></div>
+<div class="panel" aria-live="polite"><div id="step" class="tag"></div><div id="question"></div><div id="answer"></div></div>
+<nav><div class="group"><button id="back">Back</button><button id="reset">Restart</button></div><div class="group"><button id="all">Show result</button><button id="next">Ask question →</button></div></nav>
+<details id="detail"><summary>Answers so far</summary><ol id="trace"></ol></details>
+</section>
+<div class="stats"><div><small>Fixed tests</small><b id="fixed"></b></div><div><small>One end per round</small><b id="axis"></b></div><div><small>Pool once</small><b id="pool"></b></div></div>
+<footer>These are optimal worst-case counts. A particular alarm pattern may take fewer questions. The test assumes a fixed snapshot and error-free answers. Changing an alarm starts a new search. All calculations run offline.</footer>
+</main>
+<script>
+function controller(n,ask){
+ const r=n/14;
+ function locate(i,l,u){
+   l*=r;u=Math.min(u*r,n+1);
+   while(l+1<u){let m=Math.floor((l+u)/2);if(i?ask(0,m):ask(m,0))u=m;else l=m}
+   return l
+ }
+ let b;
+ if(ask(r,4*r)){
+  if(ask(5*r,0))b=ask(r,0)?[0,1,0,14]:[1,5,0,4];
+  else if(ask(9*r,0))b=[5,9,0,4];
+  else if(ask(11*r,0))b=[9,11,0,4];
+  else if(ask(12*r,0))b=[11,12,0,3];
+  else b=[12,14,0,2]
+ }else if(ask(0,7*r)){
+  if(ask(0,5*r))b=[1,10,4,5];
+  else b=ask(0,6*r)?[1,9,5,6]:[1,8,6,7]
+ }else if(ask(0,9*r))b=[1,7,7,9];
+ else if(ask(0,11*r))b=[1,5,9,11];
+ else if(ask(0,13*r))b=[1,3,11,13];
+ else return [];
+ return [1+locate(0,b[0],b[1]),n-locate(1,b[2],b[3])]
+}
+function replay(n,S){
+ const log=[];
+ const result=controller(n,(p,q)=>{
+  const yes=S.some(i=>i<=p||i>n-q);
+  log.push({p,q,yes});return yes
+ });
+ return {log,result}
+}
+const el=id=>document.getElementById(id);
+let n=14,S=[4,6,10],step=0;
+function words({p,q}){
+ const range=(a,b)=>a===b?String(a):a+'–'+b;
+ return [p?range(1,p):'',q?range(n-q+1,n):''].filter(Boolean).join(' or ')
+}
+function render(){
+ const {result,log}=replay(n,S),k=2*Math.log2(n/14)+7;
+ const done=step>=log.length,cur=log[step],bank=el('bank');
+ if(bank.children.length!==n){
+  bank.replaceChildren();
+  for(let i=1;i<=n;i++){
+   let b=document.createElement('button');b.textContent=i;b.setAttribute('aria-label','Sensor '+i);
+   b.onclick=()=>{S=S.includes(i)?S.filter(x=>x!==i):S.concat(i);step=0;render()};bank.append(b)
+  }
+ }
+ [...bank.children].forEach((b,j)=>{
+  let i=j+1;b.setAttribute('aria-pressed',S.includes(i));
+  b.className='sensor'+(done?(result.includes(i)?' endpoint':''):(i<=cur.p||i>n-cur.q?' probe':''))
+ });
+ el('step').textContent=done?'Complete · '+step+' responses':'Question '+(step+1)+' of at most '+k;
+ el('question').textContent=done?(result.length?(result[0]===result[1]?'Only sensor '+result[0]+' is active.':'The endpoints are '+result[0]+' and '+result[1]+'.'):'No alarms are active.'):'Any alarm at '+words(cur)+'?';
+ el('answer').textContent=done?'The controller used only the answers shown below.':step?'Last answer was '+(log[step-1].yes?'yes.':'no.')+' The outline marks the next test.':'The first test combines both ends into a single answer.';
+ el('trace').replaceChildren(...log.slice(0,step).map(v=>{let li=document.createElement('li');li.textContent=words(v)+' → '+(v.yes?'yes':'no');return li}));
+ el('back').disabled=el('reset').disabled=!step;el('all').disabled=el('next').disabled=done;
+ el('axis').textContent=k+1;el('pool').textContent=k;el('fixed').textContent=2*n-2
+}
+function choose(a){S=a;step=0;render()}
+el('size').onchange=()=>{n=+el('size').value;el('example').click()};
+el('example').onclick=()=>choose([4,6,10].map(i=>i*n/14));
+el('random').onclick=()=>choose(Array.from({length:n},(_,i)=>i+1).filter(()=>Math.random()<.18));
+el('clear').onclick=()=>choose([]);el('reset').onclick=()=>choose(S);
+el('next').onclick=()=>{step++;render()};el('back').onclick=()=>{step--;render()};
+el('all').onclick=()=>{step=replay(n,S).log.length;render();el('detail').open=true};render();
+</script></html>

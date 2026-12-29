@@ -1,0 +1,5 @@
+no left edge, minimum right edges 24
+uses a left edge, minimum right contacts across 17
+at most one right edge, minimum across 18
+no right edge, minimum across 18
+PASS all three predicates equal their cardinality thresholds

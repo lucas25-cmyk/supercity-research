@@ -1,0 +1,30 @@
+Endpoint / 372
+Wiring / 70
+Advice / 68
+Sharing / 14
+GapMass / 19
+ClipEmbed / 20
+Switching / 17
+Savings / 64
+TreeCheck / 57
+BaseTrees / 541
+Achieve / 24
+Coded / 8
+Reports / 4
+Forbidden / 20
+AuditLeaves / 63
+Triangle / 85
+FourRows / 6
+Pack4 / 41
+Encoder4 / 23
+Word0 / 2804
+Word1 / 2797
+Word2 / 2784
+Word3 / 2788
+ExactFour / 12
+Replayed Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.fullSpectrum
+Replayed Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.rightSpectrum
+Replayed Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.switchSpectrum
+Replayed Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.exactRightPlus
+Replayed Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.exactBits4
+PASS kernel replay, 12699 declarations in 24 modules

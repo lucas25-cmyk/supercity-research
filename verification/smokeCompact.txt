@@ -1,0 +1,7 @@
+PASS compact one-site optimum and infeasibility at 866074 cycles, timeout at 866073.
+PASS compact both layer programs at 107798 cycles.
+PASS direct fetch of final instruction 193448169000000339 (0-based), without expanding program.
+Sites 14, branch depth 6, expanded schedules. Old 272453397905444872, new 271967999492248.
+Sites 28, branch depth 8, expanded schedules. Old 1280756584647000297010, new 193448169000000340.
+Sites 56, branch depth 10, expanded schedules. Old 8422873745065405029817876, new 175673468356532212222.
+Sites 112, branch depth 12, expanded schedules. Old 65976347140558837162751083334, new 180869170195836963276476.

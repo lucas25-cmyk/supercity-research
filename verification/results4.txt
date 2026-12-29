@@ -1,0 +1,17 @@
+isolated mask 12255472 support sizes [11, 11, 13, 10]
+union histogram {7: 317925, 8: 1200825}
+negative controls passed
+all physical failure sets via right projection 5358578 [3833299, 1158662, 278030, 88587]
+tree 0 6304 depths {8: 1, 9: 7, 10: 33, 11: 159, 12: 1044, 13: 5060}
+tree 1 6299 depths {8: 1, 9: 7, 10: 33, 11: 157, 12: 1055, 13: 5046}
+tree 2 6284 depths {8: 1, 9: 8, 10: 42, 11: 125, 12: 1088, 13: 5020}
+tree 3 6284 depths {8: 1, 9: 8, 10: 44, 11: 123, 12: 1080, 13: 5028}
+tree hit 3772 depths {6: 1, 8: 16, 9: 80, 10: 132, 11: 279, 12: 836, 13: 2428}
+unlicensed pair 0 (81, 83) would decode as (82, 83)
+unlicensed pair 1 (81, 107) would decode as (85, 107)
+unlicensed pair 2 (89, 91) would decode as (89, 90)
+unlicensed pair 3 (85, 86) would decode as (85, 85)
+{"report": "11", "initial": 0, "scans": [[1, 32, 0], [87, 112, 1], [1, 64, 0], [1, 80, 0], [105, 112, 0], [97, 112, 1], [1, 91, 1], [1, 84, 1], [1, 82, 1], [1, 81, 1], [101, 112, 1], [103, 112, 1], [104, 112, 1]], "answer": [81, 104], "readings": 14}
+{"report": "11", "initial": 1, "scans": [[1, 56, 0], [1, 84, 1], [1, 70, 0], [1, 77, 0], [1, 80, 0], [1, 82, 1], [1, 81, 1], [85, 112, 1], [99, 112, 1], [106, 112, 0], [103, 112, 1], [105, 112, 0], [104, 112, 1]], "answer": [81, 104], "readings": 14}
+{"report": "00", "initial": 0, "scans": [[1, 32, 0], [88, 112, 0], [1, 48, 0], [76, 112, 0], [1, 56, 0], [1, 62, 0], [1, 66, 0], [1, 70, 0], [1, 73, 0], [1, 84, 0]], "answer": [], "readings": 11}
+PASS four reports, exact end scans, 10000 random activations

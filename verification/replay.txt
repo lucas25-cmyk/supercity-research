@@ -1,0 +1,21 @@
+PASS all 16384 supports at n=14, actual register contexts, depths {5: 1, 7: 11940, 6: 4443}
+PASS 14 106 classes. Worst depth 7 using a single two-ended root.
+PASS 28 407 classes. Worst depth 9 using a single two-ended root.
+PASS 56 1597 classes. Worst depth 11 using a single two-ended root.
+PASS 112 6329 classes. Worst depth 13 using a single two-ended root.
+PASS 224 25201 classes. Worst depth 15 using a single two-ended root.
+PASS 448 100577 classes. Worst depth 17 using a single two-ended root.
+PASS both objections from the local model fail.
+PASS direct context replay of all 16384 supports, 22 early and 84 final leaves
+PASS 14 106 summaries, 106 blocks
+PASS 28 407 summaries, 106 blocks
+PASS 56 1597 summaries, 106 blocks
+PASS 112 6329 summaries, 106 blocks
+PASS 224 25201 summaries, 106 blocks
+Exact search 10 [7, 7]
+Exact search 14 [8, 7]
+PASS modelled controls, empty set and every pair 14 maximum depth 7
+PASS modelled controls, empty set and every pair 28 maximum depth 9
+PASS modelled controls, empty set and every pair 56 maximum depth 11
+PASS modelled controls, empty set and every pair 112 maximum depth 13
+PASS every feasible pair/first-answer state, including empty, across all 24 designs. 10056 cases.

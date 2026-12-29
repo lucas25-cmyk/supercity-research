@@ -1,0 +1,7 @@
+Failure sets 942649 reports [230175, 86625, 22275, 361120, 242454]
+Reader cases 45981 by report [9083, 9083, 9083, 9371, 9361] maximum readings 14
+Trace 2 0 () 14
+Trace 2 0 (14, 14) 13
+Trace 2 0 (14, 106) 13
+Trace 2 1 (14, 106) 13
+PASS full 110-site triangle including empty cannot use 13 cuts

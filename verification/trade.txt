@@ -1,0 +1,5 @@
+PASS right 0 cross 108 distinct 6221 restorations colliding 108
+PASS right 2 cross 68 distinct 6259 restorations colliding 70
+PASS right 8 cross 34 distinct 6287 restorations colliding 42
+PASS right 24 cross 0 distinct 6305 restorations colliding 24
+PASS rejection of 17 cross columns and one right pair

@@ -1,0 +1,6 @@
+ten and eleven 9579 504721
+triples 272126 distinct triangle supports 46547
+isolated 10 triples 81294 minimum capped sum 5
+isolated 11 triples 64744 minimum capped sum 4
+isolated 12 triples 126088 minimum capped sum 4
+PASS mixed one-contact overlap excluded after the two-ten case

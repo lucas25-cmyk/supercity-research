@@ -1,0 +1,2 @@
+PASS rejected two disjoint intersections
+PASS rejected no depth-13 tree for word 0

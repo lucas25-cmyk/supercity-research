@@ -1,0 +1,178 @@
+Staged verification record. Individual result files are included.
+Lean 4.26.0, Mathlib v4.26.0. No prior exclusion tables in ExactFour.
+Endpoint / 372
+Wiring / 70
+Advice / 68
+Sharing / 14
+GapMass / 19
+ClipEmbed / 20
+Switching / 17
+Savings / 64
+TreeCheck / 57
+BaseTrees / 541
+Achieve / 24
+Coded / 8
+Reports / 4
+Forbidden / 20
+AuditLeaves / 63
+Triangle / 85
+FourRows / 6
+Pack4 / 41
+Encoder4 / 23
+Word0 / 2804
+Word1 / 2797
+Word2 / 2784
+Word3 / 2788
+ExactFour / 12
+Replayed Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.fullSpectrum
+Replayed Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.rightSpectrum
+Replayed Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.switchSpectrum
+Replayed Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.exactRightPlus
+Replayed Audit.PathPeriod.Profile.Windows.Threshold.Depth.Advice.exactBits4
+PASS kernel replay, 12699 declarations in 24 modules
+PASS word 0 labels 6304
+PASS word 1 labels 6299
+PASS word 2 labels 6284
+PASS word 3 labels 6284
+PASS all four words. Use the common full hit tree.
+isolated mask 12255472 support sizes [11, 11, 13, 10]
+union histogram {7: 317925, 8: 1200825}
+negative controls passed
+all physical failure sets via right projection 5358578 [3833299, 1158662, 278030, 88587]
+tree 0 6304 depths {8: 1, 9: 7, 10: 33, 11: 159, 12: 1044, 13: 5060}
+tree 1 6299 depths {8: 1, 9: 7, 10: 33, 11: 157, 12: 1055, 13: 5046}
+tree 2 6284 depths {8: 1, 9: 8, 10: 42, 11: 125, 12: 1088, 13: 5020}
+tree 3 6284 depths {8: 1, 9: 8, 10: 44, 11: 123, 12: 1080, 13: 5028}
+tree hit 3772 depths {6: 1, 8: 16, 9: 80, 10: 132, 11: 279, 12: 836, 13: 2428}
+unlicensed pair 0 (81, 83) would decode as (82, 83)
+unlicensed pair 1 (81, 107) would decode as (85, 107)
+unlicensed pair 2 (89, 91) would decode as (89, 90)
+unlicensed pair 3 (85, 86) would decode as (85, 85)
+{"report": "11", "initial": 0, "scans": [[1, 32, 0], [87, 112, 1], [1, 64, 0], [1, 80, 0], [105, 112, 0], [97, 112, 1], [1, 91, 1], [1, 84, 1], [1, 82, 1], [1, 81, 1], [101, 112, 1], [103, 112, 1], [104, 112, 1]], "answer": [81, 104], "readings": 14}
+{"report": "11", "initial": 1, "scans": [[1, 56, 0], [1, 84, 1], [1, 70, 0], [1, 77, 0], [1, 80, 0], [1, 82, 1], [1, 81, 1], [85, 112, 1], [99, 112, 1], [106, 112, 0], [103, 112, 1], [105, 112, 0], [104, 112, 1]], "answer": [81, 104], "readings": 14}
+{"report": "00", "initial": 0, "scans": [[1, 32, 0], [88, 112, 0], [1, 48, 0], [76, 112, 0], [1, 56, 0], [1, 62, 0], [1, 66, 0], [1, 70, 0], [1, 73, 0], [1, 84, 0]], "answer": [], "readings": 11}
+PASS four reports, exact end scans, 10000 random activations
+PASS printed graph formulas and all 5184 distinct encoders, 16 maximal extensions
+PASS four example buttons and all four messages
+Matched generated graph and tree modules
+
+Per-mask computation with external prerequisites
+shape 0 inputs 13956 8742757 43713785 13903978 21477 1572 tails 21477 15273 0 time 19.9375
+shape 1 inputs 13956 8742757 8742757 3619724 275938 4293 tails 275938 69330 0 time 24.1882
+size 1320506 root 1320505
+nodes 1314251
+1 84603 -> 0 time 8.06634
+0 0 -> 0 time 8.06642
+2 0 -> 0 time 8.06643
+19955399 nodes. All 84603 records fail on graph two.
+prepared 249 5.26204
+clique 7130 5222 56838857 5.85758
+prepared 243 10.7591
+clique 10414 8309 65133676 11.5756
+prepared 252 15.721
+clique 108962 92890 3380918903 35.4183
+initial 8309 9.51243
+lists 9 0 3 5840614 12.5537
+found 6997 left 1312 34220230 510998 4170296 17.4715
+lists 9 0 4 7862393 21.2867
+found 314 left 998 19691115 81775 828379 25.3757
+lists 9 1 4 1988220 32.4635
+found 4 left 994 1543384 11730 44714 32.5859
+lists 9 1 3 2010212 36.1336
+found 0 left 994 1717436 9153 16409 36.3056
+lists 10 0 5 1562988 50.7328
+found 0 left 994 393008 4 0 50.782
+lists 10 0 4 1720092 62.1716
+found 0 left 994 544031 1714 5168 62.2653
+excluded 994
+initial 5222 7.15333
+lists 9 0 3 651812 9.04329
+found 821 left 4401 3608819 70581 528606 9.6029
+lists 9 0 4 881239 13.1115
+found 703 left 3698 3086198 148970 939233 13.8864
+lists 9 1 4 422176 16.8971
+found 1 left 3697 2492576 3543 4365 17.1819
+lists 9 1 3 416044 19.3592
+found 20 left 3677 3291084 19747 809 19.6079
+lists 10 0 5 763342 34.8679
+found 2 left 3675 3570856 4238 7097 35.9661
+lists 10 0 4 858963 45.8041
+found 3 left 3672 4761952 43739 8023 46.8065
+excluded 3672
+initial 92890 4.68374
+lists 9 0 3 676472 6.69904
+found 34195 left 58695 416388195 5726879 43647894 64.9843
+lists 9 0 4 892817 70.2078
+found 13882 left 44813 365335047 9272822 79938145 163.929
+lists 9 1 4 1066626 168.357
+found 871 left 43942 251283547 624999 1035018 192.763
+lists 9 1 3 1122306 195.931
+found 895 left 43047 275287124 558959 1124709 215.297
+lists 10 0 5 1290434 228.08
+found 0 left 43047 103453492 60654 100806 237.959
+lists 10 0 4 1462076 247.85
+found 85 left 42962 128830280 119296 109807 258.235
+excluded 42962
+prepare 1550 22 7.53224
+lists 9 0 3 40 651812 10.1864
+job 0 40 1996139 2547580 53881 53881 14747 14747 0 0 11.07
+job 9 40 1996139 127379 45098 345 345 345 1784 55 12.4167
+job 8 40 1996139 764274 211712 4104 4104 4104 32353 84 13.9059
+job 5 40 1996139 1910685 207589 207589 47275 47275 32867 183 15.6745
+lists 9 0 4 40 881239 24.3327
+job 1 40 2360547 8304950 63803 63803 9613 9613 8712 39 25.443
+job 12 40 2360547 474695 117961 3332 3332 3332 5171 217 26.1522
+job 10 40 2360547 2848170 279719 279719 22388 22388 45316 412 28.1164
+job 7 40 2360547 830495 193311 72 72 72 0 0 29.4491
+job 4 40 2360547 4152475 334429 653 653 653 24636 49 30.2414
+job 3 40 2360547 7120425 133988 133988 6077 6077 7748 106 31.5135
+lists 9 1 3 34 416044 33.9387
+job 6 33 2912473 1314432 57897 1534 273 273 21922 36 34.5784
+job 8 34 5024993 271173 1135 70 70 70 0 0 35.5461
+job 1 34 5024993 1799595 17513 17513 17373 17373 360 5 37.6075
+lists 9 1 4 34 422176 42.4426
+job 4 34 4862426 1997802 3208 3208 2460 2460 640 51 44.0746
+job 2 33 2551574 1731192 4594 4488 0 0 0 0 45.4674
+job 11 33 2551574 280709 15476 8350 188 188 5908 32 46.1373
+lists 10 0 4 34 858963 59.7913
+job 5 34 4084933 1299870 28858 28858 26440 26440 0 0 61.5119
+job 11 33 3846978 882885 4433 1142 0 0 0 0 62.0158
+job 12 34 4084933 184048 504 117 117 117 0 0 62.5901
+lists 10 0 5 34 763342 73.8216
+job 6 33 3338046 294410 0 0 0 0 0 0 74.4899
+job 10 34 3481650 1630765 7285 7285 5883 5883 80 5 74.8077
+job 13 33 3338046 327730 19025 10539 27 27 30 4 75.1926
+size 1410490 root 1410489
+nodes 1404939
+1 187527 -> 33313 time 15.0198
+0 33313 -> 10536 time 16.8224
+2 10536 -> 0 time 17.4561
+size 1410490 root 1410489
+nodes 1404939
+pool 32967 new 0 32967 -> 8662 time 8.38372
+step 0 left 73178 8.3853
+pool 59479 new 2 26512 -> 0 time 10.0138
+step 2 left 0 10.0145
+batch 187527 0 10.0145
+21 14 1 excluded_tree14 13956
+21 15 3 excluded_clique 16072
+21 15 3 excluded_partition 42962
+21 15 3 unclassified 49928
+21 15 6 excluded_clique 1908
+21 15 6 excluded_partition 3672
+21 15 6 excluded_tree15 1550
+21 15 12 excluded_clique 2105
+21 15 12 excluded_partition 994
+21 15 12 unclassified 7315
+22 14 0 additional_witness 10
+22 14 0 lean_witness 1
+22 14 0 unclassified 337
+22 15 1 unclassified 114
+total 140924
+additional_witness 10
+excluded_clique 20085
+excluded_partition 47628
+excluded_tree14 13956
+excluded_tree15 1550
+lean_witness 1
+unclassified 57694

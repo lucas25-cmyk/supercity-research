@@ -1,0 +1,8 @@
+reports (0, 1, 2, 3, 4) choices 340400 minimum 7
+Failure sets 245506 by report [33891, 35801, 10197, 75493, 90124]
+Reader cases 47834 by report [9562, 9471, 9471, 9659, 9671] maximum readings 14
+Example [1, 2, 87, 88, 82, 83] [14, 106] (2, 0, (14, 106), 14)
+Example [1, 2, 87, 88, 82, 83] [14, 92, 106] (2, 1, (14, 106), 13)
+Example [91, 92] [91, 92] (4, 0, (91, 92), 14)
+Example [] [] (3, 0, (), 12)
+PASS

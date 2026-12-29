@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+type: software
+message: "Please cite this version when using the Supercity endpoint search software or proof certificates."
+title: "Supercity research software for wiring and diagnostic information in adaptive endpoint search"
+version: "63"
+authors:
+  - given-names: Lucas
+    family-names: Popa
+    orcid: "https://orcid.org/0009-0000-4984-2231"
+abstract: >-
+  This collection accompanies the manuscript Wiring and diagnostic information
+  in adaptive endpoint search. It contains a controller, finite certificates,
+  Lean proofs and reproducibility tests for locating the extreme active sites
+  in an ordered array. The 112-site example uses four diagnostic messages and
+  at most fourteen binary readings under up to six failures of the initial
+  connections.
+keywords:
+  - adaptive search
+  - decision trees
+  - diagnostic communication
+  - formal verification
+  - Lean

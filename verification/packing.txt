@@ -1,0 +1,10 @@
+PASS direct absolute-coordinate comparisons 840
+t sites full packed deletions omitted margin
+1 78 3081 3079 2 1 1
+2 79 3160 3152 8 4 4
+3 80 3240 3216 24 9 15
+4 81 3321 3278 43 16 27
+5 82 3403 3337 66 25 41
+6 83 3486 3394 92 36 56
+PASS at depth 13 on 112 sites the nonempty triangle requires 24 deletions
+PASS at depth 10 one deletion can suffice on 39 nonempty labels per axis

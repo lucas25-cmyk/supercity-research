@@ -1,0 +1,1 @@
+PASS 7 bank sizes, controls and 36386 simulated paths including empty banks.

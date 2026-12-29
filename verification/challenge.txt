@@ -1,0 +1,12 @@
+PASS distinct transcripts 109 5996 peak 13
+PASS distinct transcripts A 6284 peak 13
+PASS distinct transcripts B 6098 peak 13
+PASS count by number of usable reports 0..5 [0, 436941, 1958607, 1757133, 343707, 0]
+PASS seven failures can block all five reports
+PASS overlap-only counterexample has cost 7
+PASS exhaustive four-edge identifications 1657 cost at least seven 25
+PASS direct vs structural comparison on 20000 graph systems, 1442 meet cost 7
+PASS independent search on 96 105 True
+PASS independent search on 96 104 False
+PASS independent search on 86 97 True
+PASS independent search on 81 92 False
